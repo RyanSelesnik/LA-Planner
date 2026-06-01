@@ -1,0 +1,17 @@
+services:
+  la-planner:
+    image: la-planner:noetic
+    build: .
+    container_name: la-planner
+    network_mode: host
+    stdin_open: true
+    tty: true
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: graphics,utility,compute,display
+    volumes:
+      # Host edits hot-reload into container (run `rebuild` alias after changes)
+      - .:/home/ryan/catkin_ws/src/LA-Planner
+    working_dir: /home/ryan/catkin_ws
+    command: /bin/bash
