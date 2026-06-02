@@ -23,8 +23,10 @@ RUN git clone --depth 1 -b v2.7.1 https://github.com/stevengj/nlopt.git /tmp/nlo
     && rm -rf /tmp/nlopt && ldconfig
 
 # ---- Dev user ----------------------------------------------------------
+ARG HOST_UID=1005
+ARG HOST_GID=1006
 RUN (userdel -r ubuntu 2>/dev/null || true) \
-    && useradd -m -s /bin/bash -u 1000 ryan \
+    && groupadd -g ${HOST_GID} ryan && useradd -m -s /bin/bash -u ${HOST_UID} -g ${HOST_GID} ryan \
     && echo "ryan ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/ryan
 USER ryan
 WORKDIR /home/ryan
@@ -47,3 +49,9 @@ RUN echo 'source /opt/ros/noetic/setup.bash' >> /home/ryan/.bashrc \
 
 WORKDIR /home/ryan/catkin_ws
 CMD ["/bin/bash"]
+
+# ---- tmux ---------------------------
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends tmux     && rm -rf /var/lib/apt/lists/*
+USER ryan
+RUN echo 'alias dev="tmux new -As main"' >> /home/ryan/.bashrc

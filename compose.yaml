@@ -13,5 +13,8 @@ services:
     volumes:
       # Host edits hot-reload into container (run `rebuild` alias after changes)
       - .:/home/ryan/catkin_ws/src/LA-Planner
+      # Host tmux config (read-only)
+      - /home/ryan/.config/tmux:/home/ryan/.config/tmux:ro
+      - /home/ryan/.tmux.conf:/home/ryan/.tmux.conf:ro
     working_dir: /home/ryan/catkin_ws
     command: /bin/bash
