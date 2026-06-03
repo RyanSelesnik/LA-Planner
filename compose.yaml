@@ -16,5 +16,13 @@ services:
       # Host tmux config (read-only)
       - /home/ryan/.config/tmux:/home/ryan/.config/tmux:ro
       - /home/ryan/.tmux.conf:/home/ryan/.tmux.conf:ro
+      # Host pixi tools (nvim, ripgrep, fd, git, lazygit) — read-only
+      - /home/ryan/.pixi:/home/ryan/.pixi:ro
+      # LazyVim config — read-only
+      - /home/ryan/.config/nvim:/home/ryan/.config/nvim:ro
+      # nvim plugin state — WRITABLE shared with host (don't run host+container nvim concurrently)
+      - /home/ryan/.local/share/nvim:/home/ryan/.local/share/nvim
+      - /home/ryan/.local/state/nvim:/home/ryan/.local/state/nvim
+      - /home/ryan/.cache/nvim:/home/ryan/.cache/nvim
     working_dir: /home/ryan/catkin_ws
     command: /bin/bash
