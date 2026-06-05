@@ -1,0 +1,3 @@
+[submodule "open_vins"]
+	path = open_vins
+	url = git@github.com:RyanSelesnik/open_vins.git
