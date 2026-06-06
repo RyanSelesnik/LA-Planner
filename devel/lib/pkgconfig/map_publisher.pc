@@ -1,0 +1,8 @@
+prefix=/Users/ryanselesnik/LA-Planner/devel
+
+Name: map_publisher
+Description: Description of map_publisher
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 

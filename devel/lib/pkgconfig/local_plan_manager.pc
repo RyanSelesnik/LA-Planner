@@ -1,0 +1,8 @@
+prefix=/Users/ryanselesnik/LA-Planner/devel
+
+Name: local_plan_manager
+Description: Description of local_plan_manager
+Version: 0.0.0
+Cflags: -I/Users/ryanselesnik/LA-Planner/src/perception_aware_planner/local_plan_manager/include
+Libs: -L${prefix}/lib -llocal_plan_manager
+Requires: plan_env path_searching active_perception traj_utils traj_opt

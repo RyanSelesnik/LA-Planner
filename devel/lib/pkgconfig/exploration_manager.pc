@@ -1,0 +1,8 @@
+prefix=/Users/ryanselesnik/LA-Planner/devel
+
+Name: exploration_manager
+Description: Description of exploration_manager
+Version: 0.0.0
+Cflags: -I/Users/ryanselesnik/LA-Planner/src/perception_aware_planner/exploration_manager/include
+Libs: -L${prefix}/lib -lexploration_manager
+Requires: active_perception local_plan_manager
