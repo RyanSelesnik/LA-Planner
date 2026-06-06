@@ -1,2 +1,0 @@
-set(traj_utils_MESSAGE_FILES "/Users/ryanselesnik/LA-Planner/src/perception_aware_planner/traj_utils/msg/PolyTraj.msg;/Users/ryanselesnik/LA-Planner/src/perception_aware_planner/traj_utils/msg/MINCOTraj.msg;/Users/ryanselesnik/LA-Planner/src/perception_aware_planner/traj_utils/msg/Bspline.msg;/Users/ryanselesnik/LA-Planner/src/perception_aware_planner/traj_utils/msg/MixTraj.msg")
-set(traj_utils_SERVICE_FILES "")

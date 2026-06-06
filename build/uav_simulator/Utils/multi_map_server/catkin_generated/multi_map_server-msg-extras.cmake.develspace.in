@@ -1,2 +1,0 @@
-set(multi_map_server_MESSAGE_FILES "/Users/ryanselesnik/LA-Planner/src/uav_simulator/Utils/multi_map_server/msg/MultiOccupancyGrid.msg;/Users/ryanselesnik/LA-Planner/src/uav_simulator/Utils/multi_map_server/msg/MultiSparseMap3D.msg;/Users/ryanselesnik/LA-Planner/src/uav_simulator/Utils/multi_map_server/msg/SparseMap3D.msg;/Users/ryanselesnik/LA-Planner/src/uav_simulator/Utils/multi_map_server/msg/VerticalOccupancyGridList.msg")
-set(multi_map_server_SERVICE_FILES "")

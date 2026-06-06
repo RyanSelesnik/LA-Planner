@@ -1,8 +1,0 @@
-prefix=/Users/ryanselesnik/LA-Planner/install
-
-Name: local_plan_manager
-Description: Description of local_plan_manager
-Version: 0.0.0
-Cflags: -I${prefix}/include
-Libs: -L${prefix}/lib -llocal_plan_manager
-Requires: plan_env path_searching active_perception traj_utils traj_opt

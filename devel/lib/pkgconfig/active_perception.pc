@@ -1,8 +1,0 @@
-prefix=/Users/ryanselesnik/LA-Planner/devel
-
-Name: active_perception
-Description: Description of active_perception
-Version: 0.0.0
-Cflags: -I/Users/ryanselesnik/LA-Planner/src/perception_aware_planner/active_perception/include
-Libs: -L${prefix}/lib -lactive_perception
-Requires: plan_env path_searching traj_utils

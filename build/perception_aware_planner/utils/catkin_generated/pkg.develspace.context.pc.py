@@ -1,8 +1,0 @@
-# generated from catkin/cmake/template/pkg.context.pc.in
-CATKIN_PACKAGE_PREFIX = ""
-PROJECT_PKG_CONFIG_INCLUDE_DIRS = "/Users/ryanselesnik/LA-Planner/src/perception_aware_planner/utils/include".split(';') if "/Users/ryanselesnik/LA-Planner/src/perception_aware_planner/utils/include" != "" else []
-PROJECT_CATKIN_DEPENDS = "".replace(';', ' ')
-PKG_CONFIG_LIBRARIES_WITH_PREFIX = "-lutils".split(';') if "-lutils" != "" else []
-PROJECT_NAME = "utils"
-PROJECT_SPACE_DIR = "/Users/ryanselesnik/LA-Planner/devel"
-PROJECT_VERSION = "0.0.0"

@@ -1,8 +1,0 @@
-prefix=/Users/ryanselesnik/LA-Planner/devel
-
-Name: utils
-Description: Description of utils
-Version: 0.0.0
-Cflags: -I/Users/ryanselesnik/LA-Planner/src/perception_aware_planner/utils/include
-Libs: -L${prefix}/lib -lutils
-Requires: 

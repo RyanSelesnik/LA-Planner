@@ -1,8 +1,0 @@
-prefix=/Users/ryanselesnik/LA-Planner/devel
-
-Name: plan_env
-Description: Description of plan_env
-Version: 0.0.0
-Cflags: -I/Users/ryanselesnik/LA-Planner/src/perception_aware_planner/plan_env/include
-Libs: -L${prefix}/lib -lplan_env
-Requires: roscpp std_msgs utils
