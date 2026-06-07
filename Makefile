@@ -17,7 +17,7 @@ CATKIN_FLAGS := \
   -DCMAKE_CXX_FLAGS=-Wno-missing-template-arg-list-after-template-kw \
   -j1
 
-.PHONY: build clean rebuild run shell ov-map2 record-map2
+.PHONY: build clean rebuild run shell ov-map2 record-map2 ov-live-map2
 
 build:
 	$(PIXI) bash -c 'export CPATH=$$CONDA_PREFIX/include; \
@@ -54,3 +54,10 @@ record-map2:
 ov-map2:
 	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
 	                  roslaunch $(WS)/experiments/ov-la/run_ov_map2.launch'
+
+# LIVE: LA-Planner map2 mission + live OV estimator subscribing to its
+# IMU / odom streams, both visible in the LA-Planner rviz. Add
+# /ov_msckf/pathimu (red) and /ov_msckf/pathgt (green) once it opens.
+ov-live-map2:
+	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
+	                  roslaunch $(WS)/experiments/ov-la/run_ov_live_map2.launch'
