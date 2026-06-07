@@ -54,6 +54,8 @@ catkin_tools = "*"
 python = "3.11.*"
 armadillo = "*"
 qt6-main = "*"
+ceres-solver = "*"
+suitesparse = "*"
 
 ### ROS Humble ####
 [feature.humble]
