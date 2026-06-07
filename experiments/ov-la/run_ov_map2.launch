@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+  OV simulation against LA-Planner map2 featmap + recorded trajectory,
+  with rviz visualizing:
+    /ov_msckf/pathimu   estimated path (red)
+    /ov_msckf/pathgt    ground-truth path (green)
+    /ov_msckf/points_sim   loaded featmap (white points)
+    /ov_msckf/points_msckf MSCKF tracked features (orange)
+-->
+<launch>
+  <arg name="dataset"     default="la_map2_traj.txt" />
+  <arg name="seed"        default="0" />
+  <arg name="max_cameras" default="1" />
+  <arg name="rviz"        default="true" />
+
+  <include file="$(find ov_msckf)/launch/simulation.launch">
+    <arg name="dataset"     value="$(arg dataset)" />
+    <arg name="seed"        value="$(arg seed)" />
+    <arg name="max_cameras" value="$(arg max_cameras)" />
+  </include>
+
+  <node if="$(arg rviz)" name="rviz" pkg="rviz" type="rviz"
+        args="-d $(find ov_msckf)/launch/display.rviz" required="false" />
+</launch>
