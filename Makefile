@@ -22,7 +22,9 @@ CATKIN_FLAGS := \
 build:
 	$(PIXI) bash -c 'export CPATH=$$CONDA_PREFIX/include; \
 	                  export LIBRARY_PATH=$$CONDA_PREFIX/lib; \
-	                  cd $(WS) && catkin_make $(CATKIN_FLAGS)'
+	                  export CMAKE_PREFIX_PATH=$$CONDA_PREFIX:$${CMAKE_PREFIX_PATH:-}; \
+	                  cd $(WS) && catkin_make $(CATKIN_FLAGS) \
+	                  -DCMAKE_IGNORE_PATH="/opt/homebrew;/usr/local"'
 
 clean:
 	rm -rf $(WS)/build $(WS)/devel
