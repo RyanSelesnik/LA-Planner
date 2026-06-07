@@ -5,3 +5,4 @@ install/
 *.bak
 *.bak2
 *.bak3
+.pixi/
