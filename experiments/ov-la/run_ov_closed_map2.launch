@@ -50,6 +50,18 @@
     <param name="cam_rate_hz"    type="double" value="$(arg cam_rate_hz)" />
   </node>
 
+  <!-- Their failure detector ROS_BREAKs if consecutive odom messages are
+       more than 1/min_check_freq apart (algorithm.xml sets 40 Hz -> 25 ms).
+       The OV bridge is single-threaded: each 10 Hz MSCKF update blocks IMU
+       callbacks for tens of ms, so estimate odom has gaps a 200 Hz sim feed
+       never has. Relax the watchdog for VIO-rate odometry. -->
+  <param name="/exploration_node/failure_detect/min_check_freq" value="5.0" type="double" />
+
+  <!-- OV publishes in frame "global"; identical to LA-Planner's "world"
+       since the filter initializes from the first GT odom in world frame -->
+  <node pkg="tf" type="static_transform_publisher" name="tf_world_global"
+        args="0 0 0 0 0 0 world global 100" />
+
   <!-- Body->world twist relay + divergence guard -->
   <node name="ov_odom_relay" pkg="exploration_manager" type="ov_odom_relay.py" output="screen" required="true">
     <param name="divergence_thresh" type="double" value="$(arg divergence_thresh)" />

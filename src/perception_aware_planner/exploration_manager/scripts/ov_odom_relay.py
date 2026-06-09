@@ -39,7 +39,6 @@ class OdomRelay:
         v_world = quat_rotate((q.x, q.y, q.z, q.w), np.array([v.x, v.y, v.z]))
 
         out = msg
-        out.child_frame_id = "world"
         out.twist.twist.linear.x = v_world[0]
         out.twist.twist.linear.y = v_world[1]
         out.twist.twist.linear.z = v_world[2]
