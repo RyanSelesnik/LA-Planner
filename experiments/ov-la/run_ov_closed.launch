@@ -18,6 +18,7 @@
   only publishes once OV has initialized from the first GT odom message.
 -->
 <launch>
+  <arg name="map"         default="map2" />
   <arg name="seed"        default="0" />
   <arg name="max_cameras" default="1" />
   <arg name="cam_rate_hz" default="10.0" />
@@ -25,10 +26,10 @@
   <arg name="config_path" default="$(find ov_msckf)/../config/$(arg config)/estimator_config.yaml" />
   <arg name="divergence_thresh" default="1.0" />
   <arg name="record" default="true" />
-  <arg name="bag"    default="/tmp/ov_closed_map2.bag" />
+  <arg name="bag"    default="/tmp/ov_closed_$(arg map).bag" />
 
   <!-- LA-Planner mission: planner on VIO estimate, depth sensor at TRUE pose -->
-  <include file="$(find exploration_manager)/launch/run_map2.launch">
+  <include file="$(find exploration_manager)/launch/run_$(arg map).launch">
     <arg name="rviz"              value="true" />
     <arg name="auto_trigger"      value="true" />
     <arg name="odom_topic"        value="/ov_msckf/odom_world" />
@@ -45,7 +46,8 @@
     <param name="sim_seed_state_init" type="int" value="$(arg seed)" />
     <param name="sim_seed_measurements" type="int" value="$(arg seed)" />
     <param name="sim_seed_preturb" type="int" value="$(arg seed)" />
-    <param name="sim_traj_path"  type="str"    value="$(find ov_data)/sim/la_map2_traj.txt" />
+    <param name="sim_traj_path"  type="str"    value="$(find ov_data)/sim/la_$(arg map)_traj.txt" />
+    <param name="sim_feature_map_path" type="str" value="$(find ov_data)/sim/$(arg map)_featmap.txt" />
     <!-- LIVE-MODE topic params: project features at the TRUE pose -->
     <param name="imu_topic"      type="str"    value="/quadrotor_simulator_so3/imu" />
     <param name="odom_topic"     type="str"    value="/visual_slam/odom" />
@@ -68,10 +70,11 @@
                                       0.0,-1.0, 0.0, 0.0,
                                       0.0, 0.0, 0.0, 1.0]</rosparam>
     <param name="sim_max_feature_gen_dist" type="double" value="8.0" />
-    <!-- Hover settling pushes estimated velocity past the default 0.1 m/s
-         gate before ZUPT latches; 0.3 latches reliably and stays below
-         mission flight speeds. -->
-    <param name="zupt_max_velocity" type="double" value="0.3" />
+    <!-- Keep zupt_max_velocity at the 0.1 default: a wider gate (0.3) let
+         ZUPT fire during mission-start acceleration, corrupting the accel
+         bias estimate and diverging the filter (seen on map1). The 0.1
+         race only loses in post-emergency-stop hover, i.e. in runs that
+         have already failed. -->
   </node>
 
   <!-- Their failure detector ROS_BREAKs if consecutive odom messages are
@@ -80,6 +83,11 @@
        callbacks for tens of ms, so estimate odom has gaps a 200 Hz sim feed
        never has. Relax the watchdog for VIO-rate odometry. -->
   <param name="/exploration_node/failure_detect/min_check_freq" value="5.0" type="double" />
+  <!-- Auto-trigger can fire before the depth map has integrated enough
+       frames; planning into an unknown grid fails every kino search and
+       trips REPLAN_FAIL -> emergency stop. Give mapping a head start. -->
+  <param name="/exploration_node/fsm/auto_trigger_delay" value="3.0" type="double" />
+
   <!-- Dump per-frame visible/covisible feature counts at the estimated
        pose (/tmp/ov_fd_realtime_vis.txt) for analysis of LOCALIZATION fails -->
   <param name="/exploration_node/failure_detect/output_path" value="/tmp/ov_fd_" type="str" />
