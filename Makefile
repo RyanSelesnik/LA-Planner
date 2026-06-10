@@ -18,7 +18,8 @@ CATKIN_FLAGS := \
   -j1
 
 .PHONY: build clean rebuild run shell ov-map2 record-map2 ov-live-map2 \
-        record-map1 record-map3 record-map ov-map3 ov-closed-map2 ov-plot
+        record-map1 record-map3 record-map ov-map3 ov-closed-map2 ov-plot \
+        ov-trials
 
 build:
 	$(PIXI) bash -c 'export CPATH=$$CONDA_PREFIX/include; \
@@ -89,6 +90,15 @@ ov-closed-map2:
 	$(MAKE) ov-closed MAP=map2
 ov-closed-map3:
 	$(MAKE) ov-closed MAP=map3
+
+# A/B trial harness: N seeds x {aware=true, aware=false} headless runs on MAP,
+# outcome + RMSE per trial appended to /tmp/ov_trials/results.csv.
+#   make ov-trials MAP=map1 N=5
+N ?= 3
+TRIAL_TIMEOUT ?= 300
+ov-trials:
+	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
+	                  bash $(WS)/experiments/ov-la/run_trials.sh $(MAP) $(N) $(TRIAL_TIMEOUT)'
 
 # Offline plots from the bag recorded by ov-closed (record:=true default):
 # GT vs estimated trajectory, per-state +/-3-sigma bands, NEES.
