@@ -54,6 +54,20 @@
          can't be triangulated, filter dead-reckons on IMU. ZUPT pins the
          state while the quad is stationary. -->
     <param name="try_zupt"       type="bool"   value="true" />
+    <!-- Align the OV virtual camera with LA-Planner's localizability camera
+         (utils/config/cam.yaml "feature" block: 640x480, f=387.23, pinhole,
+         body-origin mount, features counted out to visual_max=8m), so the
+         planner's feature-count metric and the estimator's measurements come
+         from the SAME camera. YamlParser lets ROS params override the
+         kalibr yaml (cam0_<node>) and estimator config. -->
+    <rosparam param="cam0_resolution">[640, 480]</rosparam>
+    <rosparam param="cam0_intrinsics">[387.229248046875, 387.229248046875, 321.04638671875, 243.44969177246094]</rosparam>
+    <rosparam param="cam0_distortion_coeffs">[0.0, 0.0, 0.0, 0.0]</rosparam>
+    <rosparam param="cam0_T_imu_cam">[0.0, 0.0, 1.0, 0.0,
+                                     -1.0, 0.0, 0.0, 0.0,
+                                      0.0,-1.0, 0.0, 0.0,
+                                      0.0, 0.0, 0.0, 1.0]</rosparam>
+    <param name="sim_max_feature_gen_dist" type="double" value="8.0" />
   </node>
 
   <!-- Their failure detector ROS_BREAKs if consecutive odom messages are
