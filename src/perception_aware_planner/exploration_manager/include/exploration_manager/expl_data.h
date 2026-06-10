@@ -15,6 +15,7 @@ namespace perception_aware_planner {
 
 struct FSMParam {
   bool auto_trigger_;
+  double auto_trigger_delay_;
   double replan_thresh1_;
   double replan_thresh2_;
   double replan_thresh3_;
