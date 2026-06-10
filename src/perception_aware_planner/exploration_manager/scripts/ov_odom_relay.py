@@ -11,6 +11,7 @@ Also logs a divergence warning when the estimate strays from ground truth.
 import numpy as np
 import rospy
 from nav_msgs.msg import Odometry
+from std_msgs.msg import Float64
 
 
 def quat_rotate(q, v):
@@ -26,6 +27,8 @@ class OdomRelay:
         self.gt_pos = None
         self.warned = False
         self.pub = rospy.Publisher("/ov_msckf/odom_world", Odometry, queue_size=10)
+        self.pub_err = rospy.Publisher("/ov_la/err_norm", Float64, queue_size=10)
+        self.pub_sigma = rospy.Publisher("/ov_la/sigma3", Float64, queue_size=10)
         rospy.Subscriber("/ov_msckf/odomimu", Odometry, self.est_cb, queue_size=50)
         rospy.Subscriber("/visual_slam/odom", Odometry, self.gt_cb, queue_size=10)
 
@@ -44,9 +47,14 @@ class OdomRelay:
         out.twist.twist.linear.z = v_world[2]
         self.pub.publish(out)
 
+        # 3-sigma position bound from the pose covariance diagonal (x, y, z)
+        cov = msg.pose.covariance
+        self.pub_sigma.publish(3.0 * np.sqrt(cov[0] + cov[7] + cov[14]))
+
         if self.gt_pos is not None:
             p = msg.pose.pose.position
             err = np.linalg.norm(np.array([p.x, p.y, p.z]) - self.gt_pos)
+            self.pub_err.publish(err)
             if err > self.thresh and not self.warned:
                 rospy.logerr("[ov_odom_relay] VIO divergence: |est-gt| = %.2f m > %.2f m",
                              err, self.thresh)

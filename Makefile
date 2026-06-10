@@ -18,7 +18,7 @@ CATKIN_FLAGS := \
   -j1
 
 .PHONY: build clean rebuild run shell ov-map2 record-map2 ov-live-map2 \
-        record-map1 record-map3 record-map ov-map3 ov-closed-map2
+        record-map1 record-map3 record-map ov-map3 ov-closed-map2 ov-plot
 
 build:
 	$(PIXI) bash -c 'export CPATH=$$CONDA_PREFIX/include; \
@@ -81,3 +81,10 @@ ov-live-map2:
 ov-closed-map2:
 	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
 	                  roslaunch $(WS)/experiments/ov-la/run_ov_closed_map2.launch'
+
+# Offline plots from the bag recorded by ov-closed-map2 (record:=true default):
+# GT vs estimated trajectory, per-state +/-3-sigma bands, NEES.
+ov-plot:
+	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
+	                  python $(WS)/experiments/ov-la/plot_closed.py' && \
+	open /tmp/ov_closed_plot.png

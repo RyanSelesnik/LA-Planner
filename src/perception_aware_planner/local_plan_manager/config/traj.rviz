@@ -423,7 +423,7 @@ Visualization Manager:
               Value: true
             Value: true
           Enabled: true
-          Keep: 200
+          Keep: 0
           Name: OV Odom+Cov
           Position Tolerance: 0.25
           Queue Size: 10

@@ -11071,6 +11071,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-64/double-conversion-3.3.1-h5888daf_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/eigen-3.4.0-h54a6638_2.conda
       - conda: https://prefix.dev/conda-forge/linux-64/eigen-abi-3.4.0.100-h3bcb7cf_2.conda
+      - conda: https://prefix.dev/conda-forge/linux-64/elfutils-0.192-h7f4e02f_1.conda
       - conda: https://prefix.dev/conda-forge/linux-64/epoxy-1.5.10-hb03c661_2.conda
       - conda: https://prefix.dev/conda-forge/linux-64/expat-2.8.1-hecca717_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/fcl-0.7.0-h543440a_8.conda
@@ -11108,6 +11109,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-64/glog-0.7.1-hbabe93e_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/gmock-1.15.2-ha770c72_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/gmp-6.3.0-hac33072_2.conda
+      - conda: https://prefix.dev/conda-forge/linux-64/gnutls-3.8.13-h18acefa_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/gpgme-1.18.0-h27087fc_0.tar.bz2
       - conda: https://prefix.dev/conda-forge/linux-64/graphite2-1.3.15-hecca717_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/graphviz-12.2.1-h5ae0cbf_1.conda
@@ -11225,6 +11227,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-64/libheif-1.19.6-gpl_hc18d805_100.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libhwloc-2.11.2-default_h3d81e11_1002.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libiconv-1.18-h3b78370_2.conda
+      - conda: https://prefix.dev/conda-forge/linux-64/libidn2-2.3.8-hfac485b_1.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libignition-cmake2-2.18.0-hecca717_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libignition-common3-3.15.1-heb97769_5.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libignition-fuel-tools4-4.6.0-h8eca169_13.conda
@@ -11242,6 +11245,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-64/libllvm21-21.1.0-hecd9e04_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/liblzma-5.8.3-hb03c661_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/liblzma-devel-5.8.3-hb03c661_0.conda
+      - conda: https://prefix.dev/conda-forge/linux-64/libmicrohttpd-1.0.5-hc2fc477_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libnetcdf-4.9.2-nompi_h00e09a9_116.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libnghttp2-1.68.1-h877daf1_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libnsl-2.0.1-hb9d3cd8_1.conda
@@ -11292,10 +11296,12 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-64/libsuitesparseconfig-7.10.1-h901830b_7100101.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libsystemd0-257.13-h084b8d7_1.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libtar-1.2.20-h7f98852_1004.tar.bz2
+      - conda: https://prefix.dev/conda-forge/linux-64/libtasn1-4.21.0-hb03c661_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libtheora-1.1.1-h4ab18f5_1006.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libtiff-4.7.1-h9d88235_1.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libudev1-257.13-h084b8d7_1.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libumfpack-6.3.5-h873dde6_7100101.conda
+      - conda: https://prefix.dev/conda-forge/linux-64/libunistring-0.9.10-h7f98852_0.tar.bz2
       - conda: https://prefix.dev/conda-forge/linux-64/libunwind-1.6.2-h9c3ff4c_0.tar.bz2
       - conda: https://prefix.dev/conda-forge/linux-64/liburing-2.9-h84d6215_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/libusb-1.0.29-h73b1eb8_0.conda
@@ -11330,6 +11336,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-64/mysql-libs-9.0.1-he0572af_6.conda
       - conda: https://prefix.dev/conda-forge/linux-64/ncurses-6.6-hdb14827_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/netifaces-0.11.0-py311h49ec1c0_4.conda
+      - conda: https://prefix.dev/conda-forge/linux-64/nettle-3.10.1-h4a9d5aa_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/ninja-1.13.2-h171cf75_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/nlohmann_json-3.12.0-h54a6638_1.conda
       - conda: https://prefix.dev/conda-forge/linux-64/nlopt-2.10.1-np2py311h912ec1f_2.conda
@@ -11348,6 +11355,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-64/openscenegraph-3.6.5-h6fe4003_20.conda
       - conda: https://prefix.dev/conda-forge/linux-64/openssl-3.6.2-h35e630c_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/orocos-kdl-1.5.3-hca8cc02_1.conda
+      - conda: https://prefix.dev/conda-forge/linux-64/p11-kit-0.26.2-h3435931_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/pagmo-2.19.1-hc45c0eb_6.conda
       - conda: https://prefix.dev/conda-forge/linux-64/pango-1.56.3-h9ac818e_1.conda
       - conda: https://prefix.dev/conda-forge/linux-64/pcl-1.14.1-h679aaff_7.conda
@@ -11361,6 +11369,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-64/postgresql-17.6-h021f68a_1.conda
       - conda: https://prefix.dev/conda-forge/linux-64/proj-9.5.1-h0054346_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/propcache-0.5.2-py311h3778330_0.conda
+      - conda: https://prefix.dev/conda-forge/linux-64/protobuf-5.28.3-py311hfdbb021_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/psutil-7.2.2-py311haee01d2_0.conda
       - conda: https://prefix.dev/conda-forge/linux-64/pthread-stubs-0.4-hb9d3cd8_1002.conda
       - conda: https://prefix.dev/conda-forge/linux-64/pugixml-1.14-h59595ed_0.conda
@@ -11641,6 +11650,8 @@ environments:
       - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-pcl-ros-1.7.4-np126py311h3dde49b_18.conda
       - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-perception-1.5.0-np126py311h3dde49b_18.conda
       - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-perception-pcl-1.7.4-np126py311h3dde49b_18.conda
+      - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-plotjuggler-3.9.1-np126py311h7959fee_18.conda
+      - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-plotjuggler-ros-2.1.1-np126py311h3dde49b_18.conda
       - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-pluginlib-1.13.0-np126py311hb22d75c_23.conda
       - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-pluginlib-tutorials-0.2.0-np126py311h3dde49b_18.conda
       - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-polled-camera-1.12.0-np126py311h3dde49b_18.conda
@@ -11661,6 +11672,7 @@ environments:
       - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-ros-core-1.5.0-np126py311h3dde49b_18.conda
       - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-ros-environment-1.3.2-np126py311h3dde49b_18.conda
       - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-ros-tutorials-0.10.2-np126py311h3dde49b_18.conda
+      - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-ros-type-introspection-2.1.0-np126py311h3dde49b_18.conda
       - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-rosbag-1.17.0-np126py311h3dde49b_18.conda
       - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-rosbag-migration-rule-1.0.1-np126py311h3dde49b_18.conda
       - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-rosbag-storage-1.17.0-np126py311h3dde49b_18.conda
@@ -11841,6 +11853,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-aarch64/double-conversion-3.3.1-h5ad3122_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/eigen-3.4.0-h7ac5ae9_2.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/eigen-abi-3.4.0.100-h9a8c16c_2.conda
+      - conda: https://prefix.dev/conda-forge/linux-aarch64/elfutils-0.192-h63239f7_1.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/epoxy-1.5.10-he30d5cf_2.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/expat-2.8.1-hfae3067_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/fcl-0.7.0-h841ecf2_8.conda
@@ -11878,6 +11891,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-aarch64/glog-0.7.1-h468a4a4_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/gmock-1.15.2-h8af1aa0_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/gmp-6.3.0-h0a1ffab_2.conda
+      - conda: https://prefix.dev/conda-forge/linux-aarch64/gnutls-3.8.13-hfe111f1_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/gpgme-1.18.0-h4de3ea5_0.tar.bz2
       - conda: https://prefix.dev/conda-forge/linux-aarch64/graphite2-1.3.15-hfae3067_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/graphviz-12.2.1-h044d27a_1.conda
@@ -11994,6 +12008,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libheif-1.19.6-gpl_hf91bf23_100.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libhwloc-2.11.2-default_h6f258fa_1002.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libiconv-1.18-h90929bb_2.conda
+      - conda: https://prefix.dev/conda-forge/linux-aarch64/libidn2-2.3.8-h99ff5a0_1.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libignition-cmake2-2.18.0-hfae3067_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libignition-common3-3.15.1-h0e5d54d_5.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libignition-fuel-tools4-4.6.0-h0402de6_13.conda
@@ -12011,6 +12026,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libllvm21-21.1.0-h2b567e5_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/liblzma-5.8.3-he30d5cf_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/liblzma-devel-5.8.3-he30d5cf_0.conda
+      - conda: https://prefix.dev/conda-forge/linux-aarch64/libmicrohttpd-1.0.5-h3543b8c_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libnetcdf-4.9.2-nompi_h1c53c35_116.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libnghttp2-1.68.1-hd3077d7_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libnsl-2.0.1-h86ecc28_1.conda
@@ -12059,10 +12075,12 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libsuitesparseconfig-7.10.1-h27f2d44_7100102.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libsystemd0-257.13-hfcc8634_1.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libtar-1.2.20-hf897c2e_1004.tar.bz2
+      - conda: https://prefix.dev/conda-forge/linux-aarch64/libtasn1-4.21.0-he30d5cf_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libtheora-1.1.1-h68df207_1006.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libtiff-4.7.1-hdb009f0_1.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libudev1-257.13-hfcc8634_1.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libumfpack-6.3.5-h8b28e19_7100102.conda
+      - conda: https://prefix.dev/conda-forge/linux-aarch64/libunistring-0.9.10-hf897c2e_0.tar.bz2
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libunwind-1.6.2-h01db608_0.tar.bz2
       - conda: https://prefix.dev/conda-forge/linux-aarch64/liburing-2.9-h17cf362_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/libusb-1.0.29-h06eaf92_0.conda
@@ -12096,6 +12114,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-aarch64/mysql-libs-9.0.1-h11569fd_6.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/ncurses-6.6-hf8d1292_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/netifaces-0.11.0-py311h19352d5_4.conda
+      - conda: https://prefix.dev/conda-forge/linux-aarch64/nettle-3.10.1-hfdb7b1a_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/ninja-1.13.2-hdc560ac_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/nlohmann_json-3.12.0-h7ac5ae9_1.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/nlopt-2.10.1-np2py311h039c3ed_2.conda
@@ -12112,6 +12131,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-aarch64/openscenegraph-3.6.5-h8c5d60d_20.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/openssl-3.6.2-h546c87b_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/orocos-kdl-1.5.3-hc398517_1.conda
+      - conda: https://prefix.dev/conda-forge/linux-aarch64/p11-kit-0.26.2-h376a255_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/pagmo-2.19.1-hf6186eb_6.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/pango-1.56.3-h1e6a6fd_1.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/pcl-1.14.1-h29e8f2a_7.conda
@@ -12125,6 +12145,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/linux-aarch64/postgresql-17.6-h510f597_1.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/proj-9.5.1-h9655f4d_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/propcache-0.5.2-py311h164a683_0.conda
+      - conda: https://prefix.dev/conda-forge/linux-aarch64/protobuf-5.28.3-py311h89d996e_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/psutil-7.2.2-py311h51cfe5d_0.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/pthread-stubs-0.4-h86ecc28_1002.conda
       - conda: https://prefix.dev/conda-forge/linux-aarch64/pugixml-1.14-h2f0025b_0.conda
@@ -12402,6 +12423,8 @@ environments:
       - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-pcl-ros-1.7.4-np126py311hc1362c8_12.conda
       - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-perception-1.5.0-np126py311hc1362c8_12.conda
       - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-perception-pcl-1.7.4-np126py311hc1362c8_12.conda
+      - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-plotjuggler-3.9.1-np126py311hcd69b2a_12.conda
+      - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-plotjuggler-ros-2.1.1-np126py311hf702e65_12.conda
       - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-pluginlib-1.13.0-np126py311h8221555_23.conda
       - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-pluginlib-tutorials-0.2.0-np126py311hc1362c8_12.conda
       - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-polled-camera-1.12.0-np126py311hc1362c8_12.conda
@@ -12422,6 +12445,7 @@ environments:
       - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-ros-core-1.5.0-np126py311hc1362c8_12.conda
       - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-ros-environment-1.3.2-np126py311hc1362c8_12.conda
       - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-ros-tutorials-0.10.2-np126py311hc1362c8_12.conda
+      - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-ros-type-introspection-2.1.0-np126py311hf702e65_12.conda
       - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-rosbag-1.17.0-np126py311hc1362c8_12.conda
       - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-rosbag-migration-rule-1.0.1-np126py311hc1362c8_12.conda
       - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-rosbag-storage-1.17.0-np126py311hc1362c8_12.conda
@@ -12947,6 +12971,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/osx-64/postgresql-17.6-h096f28a_1.conda
       - conda: https://prefix.dev/conda-forge/osx-64/proj-9.5.1-h5273da6_0.conda
       - conda: https://prefix.dev/conda-forge/osx-64/propcache-0.5.2-py311ha8ae342_0.conda
+      - conda: https://prefix.dev/conda-forge/osx-64/protobuf-5.28.3-py311hc356e98_0.conda
       - conda: https://prefix.dev/conda-forge/osx-64/psutil-7.2.2-py311ha332486_0.conda
       - conda: https://prefix.dev/conda-forge/osx-64/pthread-stubs-0.4-h00291cd_1002.conda
       - conda: https://prefix.dev/conda-forge/osx-64/pugixml-1.14-he965462_0.conda
@@ -13119,6 +13144,8 @@ environments:
       - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-pcl-ros-1.7.4-np126py311hd066888_21.conda
       - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-perception-1.5.0-np126py311hd066888_21.conda
       - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-perception-pcl-1.7.4-np126py311hd066888_21.conda
+      - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-plotjuggler-3.9.1-np126py311h278b915_21.conda
+      - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-plotjuggler-ros-2.1.1-np126py311hd066888_21.conda
       - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-pluginlib-1.13.0-np126py311h5518059_23.conda
       - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-pluginlib-tutorials-0.2.0-np126py311hd066888_21.conda
       - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-polled-camera-1.12.0-np126py311hd066888_21.conda
@@ -13139,6 +13166,7 @@ environments:
       - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-ros-core-1.5.0-np126py311hd066888_21.conda
       - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-ros-environment-1.3.2-np126py311hd066888_21.conda
       - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-ros-tutorials-0.10.2-np126py311hd066888_21.conda
+      - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-ros-type-introspection-2.1.0-np126py311hd066888_21.conda
       - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-rosbag-1.17.0-np126py311hd066888_21.conda
       - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-rosbag-migration-rule-1.0.1-np126py311hd066888_21.conda
       - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-rosbag-storage-1.17.0-np126py311hd066888_21.conda
@@ -13664,6 +13692,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/osx-arm64/postgresql-17.6-h06d4844_1.conda
       - conda: https://prefix.dev/conda-forge/osx-arm64/proj-9.5.1-h1318a7e_0.conda
       - conda: https://prefix.dev/conda-forge/osx-arm64/propcache-0.5.2-py311hc290fe0_0.conda
+      - conda: https://prefix.dev/conda-forge/osx-arm64/protobuf-5.28.3-py311h155a34a_0.conda
       - conda: https://prefix.dev/conda-forge/osx-arm64/psutil-7.2.2-py311he363849_0.conda
       - conda: https://prefix.dev/conda-forge/osx-arm64/pthread-stubs-0.4-hd74edd7_1002.conda
       - conda: https://prefix.dev/conda-forge/osx-arm64/pugixml-1.14-h13dd4ca_0.conda
@@ -13836,6 +13865,8 @@ environments:
       - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-pcl-ros-1.7.4-np126py311h92a0e31_9.conda
       - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-perception-1.5.0-np126py311h92a0e31_9.conda
       - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-perception-pcl-1.7.4-np126py311h92a0e31_9.conda
+      - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-plotjuggler-3.9.1-np126py311hd86b3f5_9.conda
+      - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-plotjuggler-ros-2.1.1-np126py311h92a0e31_9.conda
       - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-pluginlib-1.13.0-np126py311h760abb6_23.conda
       - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-pluginlib-tutorials-0.2.0-np126py311h92a0e31_9.conda
       - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-polled-camera-1.12.0-np126py311h92a0e31_9.conda
@@ -13856,6 +13887,7 @@ environments:
       - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-ros-core-1.5.0-np126py311h92a0e31_9.conda
       - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-ros-environment-1.3.2-np126py311h92a0e31_9.conda
       - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-ros-tutorials-0.10.2-np126py311h92a0e31_9.conda
+      - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-ros-type-introspection-2.1.0-np126py311h92a0e31_9.conda
       - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-rosbag-1.17.0-np126py311h92a0e31_9.conda
       - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-rosbag-migration-rule-1.0.1-np126py311h92a0e31_9.conda
       - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-rosbag-storage-1.17.0-np126py311h92a0e31_9.conda
@@ -14339,6 +14371,7 @@ environments:
       - conda: https://prefix.dev/conda-forge/win-64/postgresql-17.6-h8836559_1.conda
       - conda: https://prefix.dev/conda-forge/win-64/proj-9.5.1-h4f671f6_0.conda
       - conda: https://prefix.dev/conda-forge/win-64/propcache-0.5.2-py311h3f79411_0.conda
+      - conda: https://prefix.dev/conda-forge/win-64/protobuf-5.28.3-py311hda3d55a_0.conda
       - conda: https://prefix.dev/conda-forge/win-64/psutil-7.2.2-py311hf893f09_0.conda
       - conda: https://prefix.dev/conda-forge/win-64/pthread-stubs-0.4-h0e40799_1002.conda
       - conda: https://prefix.dev/conda-forge/win-64/pugixml-1.14-h63175ca_0.conda
@@ -14505,6 +14538,8 @@ environments:
       - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-pcl-ros-1.7.4-np126py311hbd24126_17.conda
       - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-perception-1.5.0-np126py311hbd24126_17.conda
       - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-perception-pcl-1.7.4-np126py311hbd24126_17.conda
+      - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-plotjuggler-3.9.1-np126py311h5f56f16_17.conda
+      - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-plotjuggler-ros-2.1.1-np126py311hbd24126_17.conda
       - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-pluginlib-1.13.0-np126py311h01b4028_23.conda
       - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-pluginlib-tutorials-0.2.0-np126py311hbd24126_17.conda
       - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-polled-camera-1.12.0-np126py311hbd24126_17.conda
@@ -14525,6 +14560,7 @@ environments:
       - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-ros-core-1.5.0-np126py311hbd24126_17.conda
       - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-ros-environment-1.3.2-np126py311hbd24126_17.conda
       - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-ros-tutorials-0.10.2-np126py311hbd24126_17.conda
+      - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-ros-type-introspection-2.1.0-np126py311hbd24126_17.conda
       - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-rosbag-1.17.0-np126py311hbd24126_17.conda
       - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-rosbag-migration-rule-1.0.1-np126py311hbd24126_17.conda
       - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-rosbag-storage-1.17.0-np126py311hbd24126_17.conda
@@ -16050,6 +16086,28 @@ packages:
     - eigen-abi >=3.4.0.100,<3.4.0.101.0a0
   size: 14360
   timestamp: 1771922274215
+- conda: https://prefix.dev/conda-forge/linux-64/elfutils-0.192-h7f4e02f_1.conda
+  sha256: 16097884784f9eb81625e0e2a566d1a6ec677fe39916b41926629fa723874f45
+  md5: 369ce48a589a2aac91906c9ed89dd6e8
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - bzip2 >=1.0.8,<2.0a0
+  - libarchive >=3.7.7,<3.8.0a0
+  - libcurl >=8.10.1,<9.0a0
+  - libgcc >=13
+  - liblzma >=5.6.3,<6.0a0
+  - libmicrohttpd >=1.0.1,<1.1.0a0
+  - libsqlite >=3.47.2,<4.0a0
+  - libstdcxx >=13
+  - libzlib >=1.3.1,<2.0a0
+  - zstd >=1.5.6,<1.6.0a0
+  license: LGPL-3.0-only
+  license_family: LGPL
+  run_exports:
+    weak:
+    - elfutils >=0.192,<0.193.0a0
+  size: 1121608
+  timestamp: 1733937284793
 - conda: https://prefix.dev/conda-forge/linux-64/epoxy-1.5.10-hb03c661_2.conda
   sha256: a5b51e491fec22bcc1765f5b2c8fff8a97428e9a5a7ee6730095fb9d091b0747
   md5: 057083b06ccf1c2778344b6dabace38b
@@ -17045,6 +17103,25 @@ packages:
     - gmp >=6.3.0,<7.0a0
   size: 460055
   timestamp: 1718980856608
+- conda: https://prefix.dev/conda-forge/linux-64/gnutls-3.8.13-h18acefa_0.conda
+  sha256: dbdbb714064914281c755650bc54e1855412e7e2f4c99ad171b5123ed704b2b1
+  md5: 7c3de21891993e89aabdadaa603ed835
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - gmp >=6.3.0,<7.0a0
+  - libgcc >=14
+  - libidn2 >=2,<3.0a0
+  - libstdcxx >=14
+  - libtasn1 >=4.21.0,<5.0a0
+  - nettle >=3.10.1,<3.11.0a0
+  - p11-kit >=0.26.2,<0.27.0a0
+  license: LGPL-2.1-or-later
+  license_family: LGPL
+  run_exports:
+    weak:
+    - gnutls >=3.8.13,<3.9.0a0
+  size: 2054535
+  timestamp: 1778044634746
 - conda: https://prefix.dev/conda-forge/linux-64/gpgme-1.18.0-h27087fc_0.tar.bz2
   sha256: 2a2ccb61730692beb003656c703a6f7e07ba33dbcd01a4ca83de91428204ff9d
   md5: ee1172ad56bfebcdb99197cd319bb332
@@ -19735,6 +19812,20 @@ packages:
     - libiconv >=1.18,<2.0a0
   size: 790176
   timestamp: 1754908768807
+- conda: https://prefix.dev/conda-forge/linux-64/libidn2-2.3.8-hfac485b_1.conda
+  sha256: cc38c900b9a20fe75e61cbb594e749c57a06d96510722f5ddfa309682062b065
+  md5: 842a81de672ddcf476337c8bde3cad33
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - libgcc >=14
+  - libunistring >=0,<1.0a0
+  license: LGPL-2.0-only
+  license_family: LGPL
+  run_exports:
+    weak:
+    - libidn2 >=2,<3.0a0
+  size: 139036
+  timestamp: 1760385590993
 - conda: https://prefix.dev/conda-forge/linux-64/libignition-cmake2-2.18.0-hecca717_0.conda
   sha256: d82f67727d0ead4dfc31e85534b5eca6af500286307b4bb0a142997b426bb222
   md5: f85aa22c2cc8c0e0f5d2409f9becf5c9
@@ -20104,6 +20195,20 @@ packages:
     - liblzma >=5.8.3,<6.0a0
   size: 491429
   timestamp: 1775825511214
+- conda: https://prefix.dev/conda-forge/linux-64/libmicrohttpd-1.0.5-hc2fc477_0.conda
+  sha256: 480c485ee8c662124b1248e88135cfc8e8ece4b21bc44b89eb5b6413831f3614
+  md5: baed2ad77c2d3c4929737b6e97d65d99
+  depends:
+  - libgcc >=14
+  - __glibc >=2.17,<3.0.a0
+  - gnutls >=3.8.13,<3.9.0a0
+  license: LGPL-2.0-or-later
+  license_family: LGPL
+  run_exports:
+    weak:
+    - libmicrohttpd >=1.0.5,<1.1.0a0
+  size: 287897
+  timestamp: 1779091106723
 - conda: https://prefix.dev/conda-forge/linux-64/libmpdec-4.0.0-hb03c661_1.conda
   sha256: fe171ed5cf5959993d43ff72de7596e8ac2853e9021dec0344e583734f1e0843
   md5: 2c21e66f50753a083cbe6b80f38268fa
@@ -21591,6 +21696,18 @@ packages:
     - libtar >=1.2.20,<1.3.0a0
   size: 48002
   timestamp: 1642761586583
+- conda: https://prefix.dev/conda-forge/linux-64/libtasn1-4.21.0-hb03c661_0.conda
+  sha256: a3f0c33ef567eb2e3a22d7fea0717a294a5fea4964478aa06b467ce1c93bec38
+  md5: 0ffe6217a3d09398155d32a2ddb41251
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - libgcc >=14
+  license: LGPL-2.1-or-later
+  run_exports:
+    weak:
+    - libtasn1 >=4.21.0,<5.0a0
+  size: 116738
+  timestamp: 1768297813301
 - conda: https://prefix.dev/conda-forge/linux-64/libtheora-1.1.1-h4ab18f5_1006.conda
   sha256: 50c8cd416ac8425e415264de167b41ae8442de22a91098dfdd993ddbf9f13067
   md5: 553281a034e9cf8693c9df49f6c78ea1
@@ -21655,6 +21772,17 @@ packages:
     - libumfpack >=6.3.5,<7.0a0
   size: 404065
   timestamp: 1741963824815
+- conda: https://prefix.dev/conda-forge/linux-64/libunistring-0.9.10-h7f98852_0.tar.bz2
+  sha256: e88c45505921db29c08df3439ddb7f771bbff35f95e7d3103bf365d5d6ce2a6d
+  md5: 7245a044b4a1980ed83196176b78b73a
+  depends:
+  - libgcc-ng >=9.3.0
+  license: GPL-3.0-only OR LGPL-3.0-only
+  run_exports:
+    weak:
+    - libunistring >=0,<1.0a0
+  size: 1433436
+  timestamp: 1626955018689
 - conda: https://prefix.dev/conda-forge/linux-64/libunwind-1.6.2-h9c3ff4c_0.tar.bz2
   sha256: f2ac872920833960e514ce9efd8f7c08ce66dd870738d73839d1bce1ac497de6
   md5: a730b2badd586580c5752cc73842e068
@@ -22504,6 +22632,19 @@ packages:
   run_exports: {}
   size: 20459
   timestamp: 1756921222628
+- conda: https://prefix.dev/conda-forge/linux-64/nettle-3.10.1-h4a9d5aa_0.conda
+  sha256: 00b5a5e394d58cff5b08e0082699e773dd41995130bc14747740a16d9cacdd2c
+  md5: 618bf3007df69a0ca9306ed8d6b48b48
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - libgcc >=13
+  - gmp >=6.3.0,<7.0a0
+  license: GPL-2.0-or-later OR LGPL-3.0-or-later
+  run_exports:
+    weak:
+    - nettle >=3.10.1,<3.11.0a0
+  size: 1047686
+  timestamp: 1748012178395
 - conda: https://prefix.dev/conda-forge/linux-64/ninja-1.13.2-h171cf75_0.conda
   sha256: 6f7d59dbec0a7b00bf5d103a4306e8886678b796ff2151b62452d4582b2a53fb
   md5: b518e9e92493721281a60fa975bddc65
@@ -22892,6 +23033,21 @@ packages:
     - orocos-kdl >=1.5.3,<1.6.0a0
   size: 387285
   timestamp: 1778003898254
+- conda: https://prefix.dev/conda-forge/linux-64/p11-kit-0.26.2-h3435931_0.conda
+  sha256: f63962d24d81d4fafa15112c03cd5db1fddadd520fdb2ad7ec71a1689e8e694f
+  md5: 312989f1b7318c3763fffdc78df8474e
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - libffi >=3.5.2,<3.6.0a0
+  - libgcc >=14
+  - libtasn1 >=4.21.0,<5.0a0
+  license: MIT
+  license_family: MIT
+  run_exports:
+    weak:
+    - p11-kit >=0.26.2,<0.27.0a0
+  size: 3831848
+  timestamp: 1770417713801
 - conda: https://prefix.dev/conda-forge/linux-64/pagmo-2.19.1-hc45c0eb_6.conda
   sha256: e183145bd9303236f663091653b92205471cabaa5acfda86389aad8a8e651f16
   md5: d980f66d44613fbd64deb2dbfaa82259
@@ -23307,6 +23463,22 @@ packages:
   run_exports: {}
   size: 51586
   timestamp: 1780037816755
+- conda: https://prefix.dev/conda-forge/linux-64/protobuf-5.28.3-py311hfdbb021_0.conda
+  sha256: 2d9b2b9a7549e7dd58138cd3211a11893b8f6dee5a1137529623bf92cddba45b
+  md5: ddf920c3b5d1cbd5ffbea591d2ad09ea
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - libgcc >=13
+  - libstdcxx >=13
+  - python >=3.11,<3.12.0a0
+  - python_abi 3.11.* *_cp311
+  constrains:
+  - libprotobuf 5.28.3
+  license: BSD-3-Clause
+  license_family: BSD
+  run_exports: {}
+  size: 471398
+  timestamp: 1731366737017
 - conda: https://prefix.dev/conda-forge/linux-64/psutil-7.2.2-py311haee01d2_0.conda
   sha256: 8d9325af538a8f56013e42bbb91a4dc6935aece34476e20bafacf6007b571e86
   md5: 2ed8f6fe8b51d8e19f7621941f7bb95f
@@ -27387,6 +27559,27 @@ packages:
     - eigen-abi >=3.4.0.100,<3.4.0.101.0a0
   size: 14333
   timestamp: 1771922508963
+- conda: https://prefix.dev/conda-forge/linux-aarch64/elfutils-0.192-h63239f7_1.conda
+  sha256: 0f5cd84f04153674a6c47c787f0aa9b3a4a8f8457ea27ffdd44adedfc3dac989
+  md5: 846a0053fe30f8de6b3bd3493f52afe1
+  depends:
+  - bzip2 >=1.0.8,<2.0a0
+  - libarchive >=3.7.7,<3.8.0a0
+  - libcurl >=8.10.1,<9.0a0
+  - libgcc >=13
+  - liblzma >=5.6.3,<6.0a0
+  - libmicrohttpd >=1.0.1,<1.1.0a0
+  - libsqlite >=3.47.2,<4.0a0
+  - libstdcxx >=13
+  - libzlib >=1.3.1,<2.0a0
+  - zstd >=1.5.6,<1.6.0a0
+  license: LGPL-3.0-only
+  license_family: LGPL
+  run_exports:
+    weak:
+    - elfutils >=0.192,<0.193.0a0
+  size: 1204468
+  timestamp: 1733937300284
 - conda: https://prefix.dev/conda-forge/linux-aarch64/epoxy-1.5.10-he30d5cf_2.conda
   sha256: aa562cdd72d2d15b0f2ee4565c8e34f18b52f7135a3f3b1ce727c202425c3bec
   md5: 1c50e7c46ccefffe918ac974fa1a6752
@@ -28338,6 +28531,24 @@ packages:
     - gmp >=6.3.0,<7.0a0
   size: 417323
   timestamp: 1718980707330
+- conda: https://prefix.dev/conda-forge/linux-aarch64/gnutls-3.8.13-hfe111f1_0.conda
+  sha256: 9ce15b7df0dc94e73fa2e55e6b281da818859d88f31b28ce1c9dd8ebaf247226
+  md5: 4e75262fd9de2cc7951d80428afc497e
+  depends:
+  - gmp >=6.3.0,<7.0a0
+  - libgcc >=14
+  - libidn2 >=2,<3.0a0
+  - libstdcxx >=14
+  - libtasn1 >=4.21.0,<5.0a0
+  - nettle >=3.10.1,<3.11.0a0
+  - p11-kit >=0.26.2,<0.27.0a0
+  license: LGPL-2.1-or-later
+  license_family: LGPL
+  run_exports:
+    weak:
+    - gnutls >=3.8.13,<3.9.0a0
+  size: 2124632
+  timestamp: 1778044273289
 - conda: https://prefix.dev/conda-forge/linux-aarch64/gpgme-1.18.0-h4de3ea5_0.tar.bz2
   sha256: 0f03388c5b87fe71432b1e97778887c4cf06db183df3593ecf37877bda34fe0f
   md5: c54814f35c420fe9b8b44b674b61b54e
@@ -30845,6 +31056,19 @@ packages:
     - libiconv >=1.18,<2.0a0
   size: 791226
   timestamp: 1754910975665
+- conda: https://prefix.dev/conda-forge/linux-aarch64/libidn2-2.3.8-h99ff5a0_1.conda
+  sha256: 24a063e235affa6a3232c7b66057c34450376204ada660823715353f57a0465f
+  md5: 8b950427dd67ee2e967604f7e448c383
+  depends:
+  - libgcc >=14
+  - libunistring >=0,<1.0a0
+  license: LGPL-2.0-only
+  license_family: LGPL
+  run_exports:
+    weak:
+    - libidn2 >=2,<3.0a0
+  size: 147165
+  timestamp: 1760387531719
 - conda: https://prefix.dev/conda-forge/linux-aarch64/libignition-cmake2-2.18.0-hfae3067_0.conda
   sha256: 97dd6547f954e4926b979250a50687f9abea0c326c4658991284ddfce2bde08e
   md5: c4cf5ba3eaf5fbb9ebe99c2ab6694bb1
@@ -31196,6 +31420,19 @@ packages:
     - liblzma >=5.8.3,<6.0a0
   size: 493047
   timestamp: 1775828222341
+- conda: https://prefix.dev/conda-forge/linux-aarch64/libmicrohttpd-1.0.5-h3543b8c_0.conda
+  sha256: b19b6245c63740673f0370b3675825b68059260a35104764df9a7d527d98fb20
+  md5: 2e00850bc3547129575065535b980cd8
+  depends:
+  - libgcc >=14
+  - gnutls >=3.8.13,<3.9.0a0
+  license: LGPL-2.0-or-later
+  license_family: LGPL
+  run_exports:
+    weak:
+    - libmicrohttpd >=1.0.5,<1.1.0a0
+  size: 296558
+  timestamp: 1779091126550
 - conda: https://prefix.dev/conda-forge/linux-aarch64/libmpdec-4.0.0-he30d5cf_1.conda
   sha256: 57c0dd12d506e84541c4e877898bd2a59cca141df493d34036f18b2751e0a453
   md5: 7b9813e885482e3ccb1fa212b86d7fd0
@@ -32520,6 +32757,17 @@ packages:
     - libtar >=1.2.20,<1.3.0a0
   size: 49499
   timestamp: 1642762220039
+- conda: https://prefix.dev/conda-forge/linux-aarch64/libtasn1-4.21.0-he30d5cf_0.conda
+  sha256: 4a9ac9a3bdb2db96162c43370fb365734db0ece3c1b3d4d633b4d7c5b19c0980
+  md5: ef27cf004a6822a831f86f054eacf95d
+  depends:
+  - libgcc >=14
+  license: LGPL-2.1-or-later
+  run_exports:
+    weak:
+    - libtasn1 >=4.21.0,<5.0a0
+  size: 126001
+  timestamp: 1768299601532
 - conda: https://prefix.dev/conda-forge/linux-aarch64/libtheora-1.1.1-h68df207_1006.conda
   sha256: b5a46b5f2cf1ab6734dcab65f370c6b95f1d62ed27d9d30fe06a828bcb9b239b
   md5: 5786518d6e1eff2225fe56c0e5d573d8
@@ -32581,6 +32829,17 @@ packages:
     - libumfpack >=6.3.5,<7.0a0
   size: 362674
   timestamp: 1742288911376
+- conda: https://prefix.dev/conda-forge/linux-aarch64/libunistring-0.9.10-hf897c2e_0.tar.bz2
+  sha256: 03acebd5a01a255fe40d47f941c6cab4dc7829206d86d990b0c88cf0ff66e646
+  md5: 7c68521243dc20afba4c4c05eb09586e
+  depends:
+  - libgcc-ng >=9.3.0
+  license: GPL-3.0-only OR LGPL-3.0-only
+  run_exports:
+    weak:
+    - libunistring >=0,<1.0a0
+  size: 1409624
+  timestamp: 1626959749923
 - conda: https://prefix.dev/conda-forge/linux-aarch64/libunwind-1.6.2-h01db608_0.tar.bz2
   sha256: 7862d36ffc9f6b2ed3381ce77c78b9e5691d7353a19dd2050630868e192adf6f
   md5: 93b7bbf9099cfe09e67c0abe34bb7885
@@ -33337,6 +33596,18 @@ packages:
   run_exports: {}
   size: 21062
   timestamp: 1756921254036
+- conda: https://prefix.dev/conda-forge/linux-aarch64/nettle-3.10.1-hfdb7b1a_0.conda
+  sha256: cd3396281bc48ab820059f06509788330ed8747ff60566418bcf97b9700d98b7
+  md5: eebea4db7c6a212a4f812386ebd574f8
+  depends:
+  - libgcc >=13
+  - gmp >=6.3.0,<7.0a0
+  license: GPL-2.0-or-later OR LGPL-3.0-or-later
+  run_exports:
+    weak:
+    - nettle >=3.10.1,<3.11.0a0
+  size: 1151473
+  timestamp: 1748012425058
 - conda: https://prefix.dev/conda-forge/linux-aarch64/ninja-1.13.2-hdc560ac_0.conda
   sha256: 45fbc7c8c44681f5cefba1e5b26ca504a4485b000c5dfaa31cec0b7bc78d0de4
   md5: 8b5222a41b5d51fb1a5a2c514e770218
@@ -33683,6 +33954,20 @@ packages:
     - orocos-kdl >=1.5.3,<1.6.0a0
   size: 376844
   timestamp: 1778003961570
+- conda: https://prefix.dev/conda-forge/linux-aarch64/p11-kit-0.26.2-h376a255_0.conda
+  sha256: b531aecc01aabb9a1f24d3586d96d07ca15d934465c1342c6a5e095e08d930a2
+  md5: 850c48e406ab29922a7fb8f61286abac
+  depends:
+  - libffi >=3.5.2,<3.6.0a0
+  - libgcc >=14
+  - libtasn1 >=4.21.0,<5.0a0
+  license: MIT
+  license_family: MIT
+  run_exports:
+    weak:
+    - p11-kit >=0.26.2,<0.27.0a0
+  size: 5180065
+  timestamp: 1770420952184
 - conda: https://prefix.dev/conda-forge/linux-aarch64/pagmo-2.19.1-hf6186eb_6.conda
   sha256: 542895f802a2c4dbf6c079e149138653405dbb62273793fa413c5f849f3f7dee
   md5: 01636655b1c72c7e1a9b57b82c5506fc
@@ -34083,6 +34368,22 @@ packages:
   run_exports: {}
   size: 52099
   timestamp: 1780037769244
+- conda: https://prefix.dev/conda-forge/linux-aarch64/protobuf-5.28.3-py311h89d996e_0.conda
+  sha256: d09135eb40d9d00741337459e3bc3c28bf30a8817e93874594096a37851d3eca
+  md5: 6dd92bec86836581e235fb7c42de7df2
+  depends:
+  - libgcc >=13
+  - libstdcxx >=13
+  - python >=3.11,<3.12.0a0
+  - python >=3.11,<3.12.0a0 *_cpython
+  - python_abi 3.11.* *_cp311
+  constrains:
+  - libprotobuf 5.28.3
+  license: BSD-3-Clause
+  license_family: BSD
+  run_exports: {}
+  size: 479273
+  timestamp: 1731366544077
 - conda: https://prefix.dev/conda-forge/linux-aarch64/psutil-7.2.2-py311h51cfe5d_0.conda
   sha256: b03dfb4dc12a3744f377d94bd267e1dc82dda4764b3d35d081cdb2482207565a
   md5: a1a2849301364b492841e875fcaaf1e4
@@ -45835,6 +46136,21 @@ packages:
   run_exports: {}
   size: 49489
   timestamp: 1780038241106
+- conda: https://prefix.dev/conda-forge/osx-64/protobuf-5.28.3-py311hc356e98_0.conda
+  sha256: 649e58ab635f3427385ca50ee140378f18fa2ad7c859cfc1467a35943c84e2e2
+  md5: 285db01a934e27ed55ee2d0c7457d1ff
+  depends:
+  - __osx >=10.13
+  - libcxx >=18
+  - python >=3.11,<3.12.0a0
+  - python_abi 3.11.* *_cp311
+  constrains:
+  - libprotobuf 5.28.3
+  license: BSD-3-Clause
+  license_family: BSD
+  run_exports: {}
+  size: 460403
+  timestamp: 1731366830835
 - conda: https://prefix.dev/conda-forge/osx-64/psutil-7.2.2-py311ha332486_0.conda
   sha256: 374933b76115cd0946f3c47f20a7934ee0ce7bd4b667d14f7a704db1e85ee459
   md5: 29d06d0775445ec3f42f3a1be72b3f02
@@ -55552,6 +55868,22 @@ packages:
   run_exports: {}
   size: 50356
   timestamp: 1780038316255
+- conda: https://prefix.dev/conda-forge/osx-arm64/protobuf-5.28.3-py311h155a34a_0.conda
+  sha256: 18a1b3e59b76c27b03318818e85f7a66b035de77c6b32f077e4af72efbc12269
+  md5: ab0b501f96671046b577316280ddb72b
+  depends:
+  - __osx >=11.0
+  - libcxx >=18
+  - python >=3.11,<3.12.0a0
+  - python >=3.11,<3.12.0a0 *_cpython
+  - python_abi 3.11.* *_cp311
+  constrains:
+  - libprotobuf 5.28.3
+  license: BSD-3-Clause
+  license_family: BSD
+  run_exports: {}
+  size: 457403
+  timestamp: 1731367189837
 - conda: https://prefix.dev/conda-forge/osx-arm64/psutil-7.2.2-py311he363849_0.conda
   sha256: 2b774e8f4ccaac8783d1908f281e4bb20b7036d6708dc913ee7811b070f5b4b5
   md5: 7cff50265141513c960f00ba586780ea
@@ -64900,6 +65232,22 @@ packages:
   run_exports: {}
   size: 49101
   timestamp: 1780037831647
+- conda: https://prefix.dev/conda-forge/win-64/protobuf-5.28.3-py311hda3d55a_0.conda
+  sha256: e9a9db8b2ab46a3fbba6f37df14ecdc9877fe5f948a9b20568be937237b0a828
+  md5: a59a655bfd84e00968e3257a72cfe063
+  depends:
+  - python >=3.11,<3.12.0a0
+  - python_abi 3.11.* *_cp311
+  - ucrt >=10.0.20348.0
+  - vc >=14.2,<15
+  - vc14_runtime >=14.29.30139
+  constrains:
+  - libprotobuf 5.28.3
+  license: BSD-3-Clause
+  license_family: BSD
+  run_exports: {}
+  size: 460970
+  timestamp: 1731373228170
 - conda: https://prefix.dev/conda-forge/win-64/psutil-7.2.2-py311hf893f09_0.conda
   sha256: 32da17824abadd1f5b46faedfa4964c7b1817b11887c2e8bb4e48628da51b93a
   md5: fd968cdacc7967efd0ff5ef1805b812c
@@ -165776,6 +166124,85 @@ packages:
   run_exports: {}
   size: 16445
   timestamp: 1736481433494
+- conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-plotjuggler-3.9.1-np126py311h7959fee_18.conda
+  sha256: 1b8577c12a80d46959f19af0e0f5d452b8bbc259a7ed5cc75ebfdcc3c2f02f54
+  md5: 38648e01d554ccd0e55c8c1ef00cf7cb
+  depends:
+  - binutils
+  - cppzmq
+  - libboost-devel
+  - libboost-python-devel
+  - libprotobuf
+  - lz4
+  - protobuf
+  - python
+  - qt-main
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-roscpp
+  - ros-noetic-roslib
+  - zeromq
+  - zstd
+  - xorg-libx11
+  - xorg-libxext
+  - libstdcxx >=14
+  - libgcc >=14
+  - __glibc >=2.17,<3.0.a0
+  - libgcc >=14
+  - qt-main >=5.15.15,<5.16.0a0
+  - libboost-python >=1.86.0,<1.87.0a0
+  - zstd >=1.5.6,<1.6.0a0
+  - zeromq >=4.3.5,<4.4.0a0
+  - libboost >=1.86.0,<1.87.0a0
+  - python_abi 3.11.* *_cp311
+  - xorg-libxext >=1.3.6,<2.0a0
+  - libprotobuf >=5.28.3,<5.28.4.0a0
+  - libgl >=1.7.0,<2.0a0
+  - xorg-libx11 >=1.8.10,<2.0a0
+  - elfutils >=0.192,<0.193.0a0
+  - numpy >=1.26.4,<2.0a0
+  - libopengl >=1.7.0,<2.0a0
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 11175855
+  timestamp: 1736478890559
+- conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-plotjuggler-ros-2.1.1-np126py311h3dde49b_18.conda
+  sha256: b720ee3e498da2d5324f6cc6e66b9c92809833c6feb2e3e613caf8126d1b8738
+  md5: 57b4e256aefebd619233f85dd7c3b152
+  depends:
+  - binutils
+  - libboost-devel
+  - libboost-python-devel
+  - python
+  - qt-main
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-plotjuggler
+  - ros-noetic-ros-type-introspection
+  - ros-noetic-rosbag-storage
+  - ros-noetic-roscpp
+  - ros-noetic-roscpp-serialization
+  - ros-noetic-tf2-msgs
+  - ros-noetic-tf2-ros
+  - xorg-libx11
+  - xorg-libxext
+  - libstdcxx >=14
+  - libgcc >=14
+  - __glibc >=2.17,<3.0.a0
+  - libgcc >=14
+  - libboost >=1.86.0,<1.87.0a0
+  - libopengl >=1.7.0,<2.0a0
+  - qt-main >=5.15.15,<5.16.0a0
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  - python_abi 3.11.* *_cp311
+  - numpy >=1.26.4,<2.0a0
+  - libboost-python >=1.86.0,<1.87.0a0
+  - xorg-libx11 >=1.8.10,<2.0a0
+  - libgl >=1.7.0,<2.0a0
+  - xorg-libxext >=1.3.6,<2.0a0
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 9896191
+  timestamp: 1736480890697
 - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-pluginlib-1.13.0-np126py311hb22d75c_23.conda
   sha256: 6027ae104aab62dc2cada4b7e900ff01d5ed3bba06174205d8e25440f12b255f
   md5: 4384fbfa3cca3a1566cfdecd579fd1da
@@ -166267,6 +166694,25 @@ packages:
   run_exports: {}
   size: 31369
   timestamp: 1736479613926
+- conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-ros-type-introspection-2.1.0-np126py311h3dde49b_18.conda
+  sha256: 30779d663a79b2bfa1b32478d4ff1f8f48990cd85eb874bc271fcd3c9fca6da4
+  md5: b12e1de226acdffce62a89556eab95d0
+  depends:
+  - python
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-roscpp
+  - ros-noetic-roscpp-serialization
+  - ros-noetic-rostime
+  - libstdcxx >=14
+  - libgcc >=14
+  - __glibc >=2.17,<3.0.a0
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  - python_abi 3.11.* *_cp311
+  - numpy >=1.26.4,<2.0a0
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 199021
+  timestamp: 1736478872442
 - conda: https://prefix.dev/robostack-noetic/linux-64/ros-noetic-rosbag-1.17.0-np126py311h3dde49b_18.conda
   sha256: a30d8fc296553b1b51e90bac7eabf56b22e128a7e0c8b779b4f819890483a828
   md5: 6e14a6e6a0f8b77507f9e775d49fe1e8
@@ -170979,6 +171425,82 @@ packages:
   run_exports: {}
   size: 16424
   timestamp: 1736483422036
+- conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-plotjuggler-3.9.1-np126py311hcd69b2a_12.conda
+  sha256: 177494673fe08b94c5df6d5a1e80090cb87def9fb775d6c97590220ab6cd5236
+  md5: 9c3c9b844d0d3b997700e32b4e5b9592
+  depends:
+  - binutils
+  - cppzmq
+  - libboost-devel
+  - libboost-python-devel
+  - libprotobuf
+  - lz4
+  - protobuf
+  - python
+  - qt-main
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-roscpp
+  - ros-noetic-roslib
+  - zeromq
+  - zstd
+  - xorg-libx11
+  - xorg-libxext
+  - libgcc >=13
+  - libstdcxx >=13
+  - libgcc >=13
+  - libprotobuf >=5.28.3,<5.28.4.0a0
+  - libgl >=1.7.0,<2.0a0
+  - libboost-python >=1.86.0,<1.87.0a0
+  - zstd >=1.5.7,<1.6.0a0
+  - libopengl >=1.7.0,<2.0a0
+  - libboost >=1.86.0,<1.87.0a0
+  - zeromq >=4.3.5,<4.4.0a0
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  - qt-main >=5.15.15,<5.16.0a0
+  - numpy >=1.26.4,<2.0a0
+  - python_abi 3.11.* *_cp311
+  - xorg-libx11 >=1.8.12,<2.0a0
+  - elfutils >=0.192,<0.193.0a0
+  - xorg-libxext >=1.3.6,<2.0a0
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 11322157
+  timestamp: 1744781058951
+- conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-plotjuggler-ros-2.1.1-np126py311hf702e65_12.conda
+  sha256: e6f4a37609e0ca7e2570d59f41f585108eb2eca26e6b2a377c0a4d4de680e8bd
+  md5: a961c1eb15016a050db5c051f7ae9bd5
+  depends:
+  - binutils
+  - libboost-devel
+  - libboost-python-devel
+  - python
+  - qt-main
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-plotjuggler
+  - ros-noetic-ros-type-introspection
+  - ros-noetic-rosbag-storage
+  - ros-noetic-roscpp
+  - ros-noetic-roscpp-serialization
+  - ros-noetic-tf2-msgs
+  - ros-noetic-tf2-ros
+  - xorg-libx11
+  - xorg-libxext
+  - libstdcxx >=13
+  - libgcc >=13
+  - libboost >=1.86.0,<1.87.0a0
+  - libopengl >=1.7.0,<2.0a0
+  - xorg-libxext >=1.3.6,<2.0a0
+  - libboost-python >=1.86.0,<1.87.0a0
+  - xorg-libx11 >=1.8.12,<2.0a0
+  - libgl >=1.7.0,<2.0a0
+  - numpy >=1.26.4,<2.0a0
+  - qt-main >=5.15.15,<5.16.0a0
+  - python_abi 3.11.* *_cp311
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 9820138
+  timestamp: 1744781256546
 - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-pluginlib-1.13.0-np126py311h8221555_23.conda
   sha256: 5cf567dcb82043076330fc98eccedc65d685347ffcfffeadee28bdf8b3158f18
   md5: 40c08f86d088bb1739cecf69af5ed3d4
@@ -171447,6 +171969,25 @@ packages:
   run_exports: {}
   size: 31160
   timestamp: 1736481129248
+- conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-ros-type-introspection-2.1.0-np126py311hf702e65_12.conda
+  sha256: 8218d7c4e1fb731b09e0ace19b4f2ef3f385161883fd885c013df57c6caaa2e7
+  md5: 5e7a4e02e1a6e11efa03819a5cb81f5c
+  depends:
+  - python
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-roscpp
+  - ros-noetic-roscpp-serialization
+  - ros-noetic-rostime
+  - libgcc >=13
+  - libstdcxx >=13
+  - libgcc >=13
+  - numpy >=1.26.4,<2.0a0
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  - python_abi 3.11.* *_cp311
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 203749
+  timestamp: 1744781031315
 - conda: https://prefix.dev/robostack-noetic/linux-aarch64/ros-noetic-rosbag-1.17.0-np126py311hc1362c8_12.conda
   sha256: 3959384eeee39dc66d3bb6807d1c959b0338377d9b24bc135ae0faf4450c7fbd
   md5: 9b748ee57e7fcbe709a6693b3354b165
@@ -176007,6 +176548,76 @@ packages:
   run_exports: {}
   size: 16478
   timestamp: 1736491519418
+- conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-plotjuggler-3.9.1-np126py311h278b915_21.conda
+  sha256: 904af9b7e80ef3321f54c78a5f05d44640f0588b33f31712216fc78b5572e092
+  md5: f1b6f33d036526c028c5d75c4d91513e
+  depends:
+  - cppzmq
+  - libboost-devel
+  - libboost-python-devel
+  - libprotobuf
+  - lz4
+  - protobuf
+  - python
+  - qt-main
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-roscpp
+  - ros-noetic-roslib
+  - zeromq
+  - zstd
+  - __osx >=10.14
+  - xorg-libx11
+  - xorg-libxext
+  - libcxx >=19
+  - __osx >=10.14
+  - xorg-libx11 >=1.8.10,<2.0a0
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  - libboost >=1.86.0,<1.87.0a0
+  - zstd >=1.5.6,<1.6.0a0
+  - libprotobuf >=5.28.3,<5.28.4.0a0
+  - qt-main >=5.15.15,<5.16.0a0
+  - xorg-libxext >=1.3.6,<2.0a0
+  - python_abi 3.11.* *_cp311
+  - libboost-python >=1.86.0,<1.87.0a0
+  - numpy >=1.26.4,<2.0a0
+  - zeromq >=4.3.5,<4.4.0a0
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 9805200
+  timestamp: 1736480732647
+- conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-plotjuggler-ros-2.1.1-np126py311hd066888_21.conda
+  sha256: 425db51278180162b44dbd85bf4aded1cb827eddf6a72f1e1cb4fa0205353cb4
+  md5: 5cbba0aa80bf610fd9bfbb7a1489ed4b
+  depends:
+  - libboost-devel
+  - libboost-python-devel
+  - python
+  - qt-main
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-plotjuggler
+  - ros-noetic-ros-type-introspection
+  - ros-noetic-rosbag-storage
+  - ros-noetic-roscpp
+  - ros-noetic-roscpp-serialization
+  - ros-noetic-tf2-msgs
+  - ros-noetic-tf2-ros
+  - __osx >=10.14
+  - xorg-libx11
+  - xorg-libxext
+  - __osx >=10.14
+  - libcxx >=19
+  - libboost-python >=1.86.0,<1.87.0a0
+  - libboost >=1.86.0,<1.87.0a0
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  - xorg-libx11 >=1.8.10,<2.0a0
+  - python_abi 3.11.* *_cp311
+  - numpy >=1.26.4,<2.0a0
+  - xorg-libxext >=1.3.6,<2.0a0
+  - qt-main >=5.15.15,<5.16.0a0
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 330895
+  timestamp: 1736484572989
 - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-pluginlib-1.13.0-np126py311h5518059_23.conda
   sha256: 79611deb813aae060a446484e65dc1df46d6ec9b2f8dac0614bad5c7bf11c056
   md5: 84f01faeb1b4264dfffc9e570b7ceeca
@@ -176468,6 +177079,25 @@ packages:
   run_exports: {}
   size: 25266
   timestamp: 1736482522560
+- conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-ros-type-introspection-2.1.0-np126py311hd066888_21.conda
+  sha256: 49031f63250fdf7647ddbfca532a40489d6f5aa52a7d8d319aac3b31941dd470
+  md5: a363b79d739bb4ac0bf6ebaa1a4f0f9c
+  depends:
+  - python
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-roscpp
+  - ros-noetic-roscpp-serialization
+  - ros-noetic-rostime
+  - __osx >=10.14
+  - libcxx >=19
+  - __osx >=10.14
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  - python_abi 3.11.* *_cp311
+  - numpy >=1.26.4,<2.0a0
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 172330
+  timestamp: 1736480683392
 - conda: https://prefix.dev/robostack-noetic/osx-64/ros-noetic-rosbag-1.17.0-np126py311hd066888_21.conda
   sha256: a82177809ca1b8781fac4038ff24715f8db46e1a45a2341b210d097ea96ace08
   md5: 730dbeb14d743f03241ebb2d7fc2f53c
@@ -180971,6 +181601,74 @@ packages:
   run_exports: {}
   size: 16745
   timestamp: 1736492089699
+- conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-plotjuggler-3.9.1-np126py311hd86b3f5_9.conda
+  sha256: 7e97bd7818a0c0ddd63ab71f2ad77491cef842e208481d6b5dc4972530d52387
+  md5: 0990f6e35e8945eec50023e49610ac0b
+  depends:
+  - cppzmq
+  - libboost-devel
+  - libboost-python-devel
+  - libprotobuf
+  - lz4
+  - protobuf
+  - python
+  - qt-main
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-roscpp
+  - ros-noetic-roslib
+  - zeromq
+  - zstd
+  - xorg-libx11
+  - xorg-libxext
+  - libcxx >=19
+  - __osx >=11.0
+  - xorg-libx11 >=1.8.10,<2.0a0
+  - zstd >=1.5.6,<1.6.0a0
+  - qt-main >=5.15.15,<5.16.0a0
+  - libboost-python >=1.86.0,<1.87.0a0
+  - xorg-libxext >=1.3.6,<2.0a0
+  - libprotobuf >=5.28.3,<5.28.4.0a0
+  - libboost >=1.86.0,<1.87.0a0
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  - zeromq >=4.3.5,<4.4.0a0
+  - numpy >=1.26.4,<2.0a0
+  - python_abi 3.11.* *_cp311
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 9547738
+  timestamp: 1736479083360
+- conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-plotjuggler-ros-2.1.1-np126py311h92a0e31_9.conda
+  sha256: c96cdf05b161fa9582b694cf691ed4b09cf61fc7dcd6effae15063866e9b390c
+  md5: 2b3b6831d9b675e8af6a6d25eac02a1e
+  depends:
+  - libboost-devel
+  - libboost-python-devel
+  - python
+  - qt-main
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-plotjuggler
+  - ros-noetic-ros-type-introspection
+  - ros-noetic-rosbag-storage
+  - ros-noetic-roscpp
+  - ros-noetic-roscpp-serialization
+  - ros-noetic-tf2-msgs
+  - ros-noetic-tf2-ros
+  - xorg-libx11
+  - xorg-libxext
+  - __osx >=11.0
+  - libcxx >=19
+  - libboost-python >=1.86.0,<1.87.0a0
+  - qt-main >=5.15.15,<5.16.0a0
+  - libboost >=1.86.0,<1.87.0a0
+  - xorg-libx11 >=1.8.10,<2.0a0
+  - xorg-libxext >=1.3.6,<2.0a0
+  - numpy >=1.26.4,<2.0a0
+  - python_abi 3.11.* *_cp311
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 309120
+  timestamp: 1736481602920
 - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-pluginlib-1.13.0-np126py311h760abb6_23.conda
   sha256: e05e66c07972ef191a10561d0fb5c883c31c384897bd7ee0533feac5693a3e04
   md5: ae719c72cd1a918556c919244b746f0a
@@ -181420,6 +182118,24 @@ packages:
   run_exports: {}
   size: 25163
   timestamp: 1736479929274
+- conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-ros-type-introspection-2.1.0-np126py311h92a0e31_9.conda
+  sha256: 253a2486a87d2bdbc9926f2e22d9b30fa5ad55407fbca4dffdf9632b50d270fa
+  md5: aa09c243290c9f432e8e4475dcef77a9
+  depends:
+  - python
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-roscpp
+  - ros-noetic-roscpp-serialization
+  - ros-noetic-rostime
+  - libcxx >=19
+  - __osx >=11.0
+  - numpy >=1.26.4,<2.0a0
+  - python_abi 3.11.* *_cp311
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 162120
+  timestamp: 1736479053979
 - conda: https://prefix.dev/robostack-noetic/osx-arm64/ros-noetic-rosbag-1.17.0-np126py311h92a0e31_9.conda
   sha256: 66db53f6feae0cfbdf0b63a9f88a3fe8d2016cad075d762759e296f190aa849c
   md5: 505068218cbb7cdd2ab1f48f981942ae
@@ -186213,6 +186929,74 @@ packages:
   run_exports: {}
   size: 14314
   timestamp: 1736494410174
+- conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-plotjuggler-3.9.1-np126py311h5f56f16_17.conda
+  sha256: 2891f37fcb987fb9b59a663393b2f43c59ce8621d23680c7cef5b0bee21ea1bd
+  md5: 2853782ecdea7304aca13788db61125d
+  depends:
+  - cppzmq
+  - libboost-devel
+  - libboost-python-devel
+  - libprotobuf
+  - lz4
+  - protobuf
+  - python
+  - qt-main
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-roscpp
+  - ros-noetic-roslib
+  - zeromq
+  - zstd
+  - vc >=14.2,<15
+  - vc14_runtime >=14.29.30139
+  - ucrt >=10.0.20348.0
+  - vc >=14.2,<15
+  - vc14_runtime >=14.29.30139
+  - ucrt >=10.0.20348.0
+  - zeromq >=4.3.5,<4.3.6.0a0
+  - libboost-python >=1.86.0,<1.87.0a0
+  - libboost >=1.86.0,<1.87.0a0
+  - python_abi 3.11.* *_cp311
+  - qt-main >=5.15.15,<5.16.0a0
+  - zstd >=1.5.6,<1.6.0a0
+  - libprotobuf >=5.28.3,<5.28.4.0a0
+  - numpy >=1.26.4,<2.0a0
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 11602586
+  timestamp: 1736482141435
+- conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-plotjuggler-ros-2.1.1-np126py311hbd24126_17.conda
+  sha256: b4ec2835a4736d9b1cf5d87bb21a8e937691d2402addbc03c29fed1365975751
+  md5: bb9f6a6d9c5b091aee11f602319dfbe6
+  depends:
+  - libboost-devel
+  - libboost-python-devel
+  - python
+  - qt-main
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-plotjuggler
+  - ros-noetic-ros-type-introspection
+  - ros-noetic-rosbag-storage
+  - ros-noetic-roscpp
+  - ros-noetic-roscpp-serialization
+  - ros-noetic-tf2-msgs
+  - ros-noetic-tf2-ros
+  - vc >=14.2,<15
+  - vc14_runtime >=14.29.30139
+  - ucrt >=10.0.20348.0
+  - vc >=14.2,<15
+  - vc14_runtime >=14.29.30139
+  - ucrt >=10.0.20348.0
+  - qt-main >=5.15.15,<5.16.0a0
+  - libboost-python >=1.86.0,<1.87.0a0
+  - numpy >=1.26.4,<2.0a0
+  - libboost >=1.86.0,<1.87.0a0
+  - python_abi 3.11.* *_cp311
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 831656
+  timestamp: 1736489052559
 - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-pluginlib-1.13.0-np126py311h01b4028_23.conda
   sha256: 9732fd02bdd4d6eed101cef5e6fdc21cc347e908d2b08290933cfbd2373cb6ec
   md5: 369163e7905e5a5fd88ad78a3189b219
@@ -186730,6 +187514,28 @@ packages:
   run_exports: {}
   size: 23733
   timestamp: 1736484486770
+- conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-ros-type-introspection-2.1.0-np126py311hbd24126_17.conda
+  sha256: b3ebb73595b67c3493e39f11ef366648b1e54d115232a0ea1ac535faefe54c51
+  md5: d4fe3a9dbbf799c3aa92ac3aacd75675
+  depends:
+  - python
+  - ros-distro-mutex 0.6.* noetic_*
+  - ros-noetic-roscpp
+  - ros-noetic-roscpp-serialization
+  - ros-noetic-rostime
+  - vc >=14.2,<15
+  - vc14_runtime >=14.29.30139
+  - ucrt >=10.0.20348.0
+  - vc >=14.2,<15
+  - vc14_runtime >=14.29.30139
+  - ucrt >=10.0.20348.0
+  - ros-distro-mutex >=0.6.0,<0.7.0a0
+  - numpy >=1.26.4,<2.0a0
+  - python_abi 3.11.* *_cp311
+  license: BSD-3-Clause
+  run_exports: {}
+  size: 410301
+  timestamp: 1736482093842
 - conda: https://prefix.dev/robostack-noetic/win-64/ros-noetic-rosbag-1.17.0-np126py311hbd24126_17.conda
   sha256: f7b17e8922f3284311633b31f486f2d5791cd032f24b8889b67f2ace799e25b4
   md5: 0a1869202950bacb69c26429f38d18c6

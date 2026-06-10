@@ -56,6 +56,7 @@ armadillo = "*"
 qt6-main = "*"
 ceres-solver = "*"
 suitesparse = "*"
+ros-noetic-plotjuggler-ros = ">=2.1.1,<3"
 
 ### ROS Humble ####
 [feature.humble]
