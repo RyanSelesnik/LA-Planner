@@ -24,6 +24,8 @@
   <arg name="config"      default="rpng_sim" />
   <arg name="config_path" default="$(find ov_msckf)/../config/$(arg config)/estimator_config.yaml" />
   <arg name="divergence_thresh" default="1.0" />
+  <arg name="record" default="true" />
+  <arg name="bag"    default="/tmp/ov_closed_map2.bag" />
 
   <!-- LA-Planner mission: planner on VIO estimate, depth sensor at TRUE pose -->
   <include file="$(find exploration_manager)/launch/run_map2.launch">
@@ -48,6 +50,10 @@
     <param name="imu_topic"      type="str"    value="/quadrotor_simulator_so3/imu" />
     <param name="odom_topic"     type="str"    value="/visual_slam/odom" />
     <param name="cam_rate_hz"    type="double" value="$(arg cam_rate_hz)" />
+    <!-- MSCKF diverges in zero-parallax hover (mission start/end): features
+         can't be triangulated, filter dead-reckons on IMU. ZUPT pins the
+         state while the quad is stationary. -->
+    <param name="try_zupt"       type="bool"   value="true" />
   </node>
 
   <!-- Their failure detector ROS_BREAKs if consecutive odom messages are
@@ -66,4 +72,9 @@
   <node name="ov_odom_relay" pkg="exploration_manager" type="ov_odom_relay.py" output="screen" required="true">
     <param name="divergence_thresh" type="double" value="$(arg divergence_thresh)" />
   </node>
+
+  <!-- Record est + GT for offline analysis (plot_closed.py) -->
+  <node if="$(arg record)" name="ov_bag" pkg="rosbag" type="record"
+        args="-O $(arg bag) /ov_msckf/odom_world /visual_slam/odom /ov_la/err_norm /ov_la/sigma3" />
+
 </launch>
