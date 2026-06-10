@@ -249,6 +249,7 @@ int main(int argc, char** argv) {
     if (tnow >= next_odom_pub_time) {
       next_odom_pub_time += odom_pub_duration;
       odom_msg.header.stamp = tnow;
+      imu.header.stamp = tnow;
       state = quad.getState();
       stateToOdomMsg(state, odom_msg);
       quadToImuMsg(quad, imu);
