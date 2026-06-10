@@ -68,6 +68,9 @@
                                       0.0,-1.0, 0.0, 0.0,
                                       0.0, 0.0, 0.0, 1.0]</rosparam>
     <param name="sim_max_feature_gen_dist" type="double" value="8.0" />
+    <!-- TEMP: hover settling can push estimated velocity past the default
+         0.1 m/s gate before ZUPT latches; loosen while diagnosing -->
+    <param name="zupt_max_velocity" type="double" value="0.3" />
   </node>
 
   <!-- Their failure detector ROS_BREAKs if consecutive odom messages are
@@ -76,6 +79,9 @@
        callbacks for tens of ms, so estimate odom has gaps a 200 Hz sim feed
        never has. Relax the watchdog for VIO-rate odometry. -->
   <param name="/exploration_node/failure_detect/min_check_freq" value="5.0" type="double" />
+  <!-- TEMP: dump per-frame visible/covisible feature counts at the estimated
+       pose (/tmp/ov_fd_realtime_vis.txt) to diagnose LOCALIZATION fails -->
+  <param name="/exploration_node/failure_detect/output_path" value="/tmp/ov_fd_" type="str" />
 
   <!-- OV publishes in frame "global"; identical to LA-Planner's "world"
        since the filter initializes from the first GT odom in world frame -->
