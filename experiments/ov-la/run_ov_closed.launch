@@ -20,32 +20,46 @@
 <launch>
   <arg name="map"         default="map2" />
   <arg name="seed"        default="0" />
+  <arg name="rviz"        default="true" />
+  <!-- aware:=false disables localizability-aware planning by dropping the
+       plan-time feature thresholds to 1 (the runtime failure detector keeps
+       its stock thresholds in both conditions, so task-fail is comparable) -->
+  <arg name="aware"       default="true" />
   <arg name="max_cameras" default="1" />
   <arg name="cam_rate_hz" default="10.0" />
   <arg name="config"      default="rpng_sim" />
   <arg name="config_path" default="$(find ov_msckf)/../config/$(arg config)/estimator_config.yaml" />
+  <arg name="verbosity"   default="INFO" />
   <arg name="divergence_thresh" default="1.0" />
   <arg name="record" default="true" />
   <arg name="bag"    default="/tmp/ov_closed_$(arg map).bag" />
 
   <!-- LA-Planner mission: planner on VIO estimate, depth sensor at TRUE pose -->
   <include file="$(find exploration_manager)/launch/run_$(arg map).launch">
-    <arg name="rviz"              value="true" />
+    <arg name="rviz"              value="$(arg rviz)" />
     <arg name="auto_trigger"      value="true" />
     <arg name="odom_topic"        value="/ov_msckf/odom_world" />
     <arg name="sensor_odom_topic" value="/visual_slam/odom" />
+    <arg name="min_feature_num_plan"           value="1" unless="$(arg aware)" />
+    <arg name="min_covisible_feature_num_plan" value="1" unless="$(arg aware)" />
   </include>
 
   <!-- Live OV bridge: IMU + featmap reprojection at the TRUE pose -->
   <node name="ov_msckf" pkg="ov_msckf" type="run_subscribe_simulation" output="screen" required="false" clear_params="true">
     <param name="config_path"    type="str"    value="$(arg config_path)" />
-    <param name="verbosity"      type="str"    value="INFO" />
+    <param name="verbosity"      type="str"    value="$(arg verbosity)" />
     <param name="num_opencv_threads" type="int" value="0" />
     <param name="use_stereo"     type="bool"   value="false" />
     <param name="max_cameras"    type="int"    value="$(arg max_cameras)" />
     <param name="sim_seed_state_init" type="int" value="$(arg seed)" />
     <param name="sim_seed_measurements" type="int" value="$(arg seed)" />
     <param name="sim_seed_preturb" type="int" value="$(arg seed)" />
+    <!-- Calibration perturbation makes the pre-mission hover diverge: calib
+         error is unobservable at zero parallax, a ~0.5 deg extrinsic error
+         leaks ~0.09 m/s^2 of gravity into the velocity, ZUPT chi2 blows up
+         (~1400 vs 16.9 gate) and the FSM trigger gate (est |v| < 0.01) never
+         opens. Noise corruption (pixel + IMU) stays on; calib starts true. -->
+    <param name="sim_do_perturbation" type="bool" value="false" />
     <param name="sim_traj_path"  type="str"    value="$(find ov_data)/sim/la_$(arg map)_traj.txt" />
     <param name="sim_feature_map_path" type="str" value="$(find ov_data)/sim/$(arg map)_featmap.txt" />
     <!-- LIVE-MODE topic params: project features at the TRUE pose -->
@@ -56,6 +70,21 @@
          can't be triangulated, filter dead-reckons on IMU. ZUPT pins the
          state while the quad is stationary. -->
     <param name="try_zupt"       type="bool"   value="true" />
+    <!-- Disparity-gated ZUPT (EuRoC-style): chi2_multipler=0 disables the
+         chi2 accept path, which steps ~9 -> ~900 deterministically once
+         clones accumulate in zero-parallax hover and drops ZUPT after ~1-3 s.
+         Instead accept while avg feature disparity < 3 px (sim pixel noise is
+         1 px -> hover disparity ~1.8 px; any real rotation/translation blows
+         past 3 px within a frame or two). noise_multiplier=10 mirrors the
+         EuRoC config: softer pin, no chi2 dependence. -->
+    <param name="zupt_chi2_multipler" type="double" value="0" />
+    <param name="zupt_max_disparity"  type="double" value="3.0" />
+    <param name="zupt_noise_multiplier" type="double" value="10" />
+    <!-- ZUPT exists only to bridge the pre-mission hover. Once the quad has
+         moved (first real feature update), keep it off for the whole flight:
+         a mid-flight re-engage during a slow viewpoint approach freezes the
+         state while the quad is moving. -->
+    <param name="zupt_only_at_beginning" type="bool" value="true" />
     <!-- Align the OV virtual camera with LA-Planner's localizability camera
          (utils/config/cam.yaml "feature" block: 640x480, f=387.23, pinhole,
          body-origin mount, features counted out to visual_max=8m), so the
@@ -83,10 +112,14 @@
        callbacks for tens of ms, so estimate odom has gaps a 200 Hz sim feed
        never has. Relax the watchdog for VIO-rate odometry. -->
   <param name="/exploration_node/failure_detect/min_check_freq" value="5.0" type="double" />
-  <!-- Auto-trigger can fire before the depth map has integrated enough
-       frames; planning into an unknown grid fails every kino search and
-       trips REPLAN_FAIL -> emergency stop. Give mapping a head start. -->
-  <param name="/exploration_node/fsm/auto_trigger_delay" value="3.0" type="double" />
+  <!-- No trigger delay: the filter only survives ~0.8 s of zero-parallax
+       hover (no triangulation, ZUPT chi2 blows up after the first clones),
+       so the mission must start while the estimate is still pinned. The
+       trigger gate itself costs 11 FSM ticks (0.55 s) of est |v| < 0.01.
+       Mapping head start is no longer needed here: the stationary-init gate
+       delays filter init ~5 s past launch, and pcl_render integrates depth
+       at the TRUE pose from launch onward. -->
+  <param name="/exploration_node/fsm/auto_trigger_delay" value="0.0" type="double" />
 
   <!-- Dump per-frame visible/covisible feature counts at the estimated
        pose (/tmp/ov_fd_realtime_vis.txt) for analysis of LOCALIZATION fails -->
