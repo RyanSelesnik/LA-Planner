@@ -60,6 +60,16 @@
          (~1400 vs 16.9 gate) and the FSM trigger gate (est |v| < 0.01) never
          opens. Noise corruption (pixel + IMU) stays on; calib starts true. -->
     <param name="sim_do_perturbation" type="bool" value="false" />
+    <!-- Calibration starts TRUE (perturbation off), so estimating it online
+         only adds ~20 weakly-observable nuisance states. The rpng_sim config
+         enables all of them, and they drift mid-flight (intrinsics seen
+         walking 387.2 -> 390.0) until the filter diverges; run-to-run
+         outcome became a scheduling coin flip. Lock everything. -->
+    <param name="calib_cam_extrinsics"     type="bool" value="false" />
+    <param name="calib_cam_intrinsics"     type="bool" value="false" />
+    <param name="calib_cam_timeoffset"     type="bool" value="false" />
+    <param name="calib_imu_intrinsics"     type="bool" value="false" />
+    <param name="calib_imu_g_sensitivity"  type="bool" value="false" />
     <param name="sim_traj_path"  type="str"    value="$(find ov_data)/sim/la_$(arg map)_traj.txt" />
     <param name="sim_feature_map_path" type="str" value="$(find ov_data)/sim/$(arg map)_featmap.txt" />
     <!-- LIVE-MODE topic params: project features at the TRUE pose -->
