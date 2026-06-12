@@ -38,6 +38,8 @@
   <arg name="odom_topic" default="/state_ukf/odom" />
   <!-- odometry used by the simulated depth sensor (true camera pose); defaults to odom_topic -->
   <arg name="sensor_odom_topic" default="$(arg odom_topic)" />
+  <!-- odometry consumed by so3_control (Option A: GT for control; Option B: VIO estimate) -->
+  <arg name="control_odom_topic" default="/state_ukf/odom" />
 
   <!-- main algorithm params -->
   <include file="$(find exploration_manager)/launch/include/algorithm.xml">
@@ -158,6 +160,7 @@
 
     <arg name="odometry_topic" value="$(arg odom_topic)" />
     <arg name="sensor_odom_topic" value="$(arg sensor_odom_topic)" />
+    <arg name="control_odom_topic" value="$(arg control_odom_topic)" />
     <arg name="c_num" value="0" />
     <arg name="p_num" value="130" />
   </include>
