@@ -1,5 +1,27 @@
 # Determinism — outstanding race sources
 
+## Status (2026-06-12)
+
+Pursued bit-determinism via sim-time IMU stamps (commit `7ab361a`,
+**kept**) and then via `/clock` + `use_sim_time` + WallRate sim
+(**reverted**, did not help). Bit-instrumented two same-seed runs and
+compared aligned-by-sim-time stamps. Result: **raw IMU diverges by sim
+time 1.29 s** — sim physics itself is racy because so3_control delivers
+`/so3_cmd` via ROS topics with wall-clock jitter. Same architectural
+race exists in RotorS (`gazebo_controller_interface` is not lockstep).
+
+**Conclusion**: bit-determinism is not achievable without architectural
+change (collapse controller into sim process, or use lockstep stepping).
+We accept the ~30% within-condition CV and switch to a distributional
+A/B protocol: N≥10 seeds × condition × map, Mann-Whitney or t-test for
+claims. This matches Shi et al. 2026's published protocol.
+
+See `experiments/ov-la/diff_two_runs_aligned.py` for the bit-compare
+tool, and `/Users/ryanselesnik/dev/msc-project/LA-Planner/figures/architecture_dataflow.txt`
+for the full data-flow + race-source diagram.
+
+## Original notes (kept for reference)
+
 The sim-time IMU stamp fix (commit `7ab361a`) made the **aware** path
 3/3 same-outcome (all goal) on `map1 seed=0`, and shrank mission-duration
 spread from chaotic to CV 4.2%. Trajectories now overlay tightly.
