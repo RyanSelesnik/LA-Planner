@@ -6,3 +6,4 @@ install/
 *.bak2
 *.bak3
 .pixi/
+experiments/ov-la/results/**/*.bag
