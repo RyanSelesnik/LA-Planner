@@ -63,8 +63,15 @@ attempt_trial() {
   rm -f "$bag" "$bag.active"
 
   kill_ros
+  # COV=true switches the localizability gate from count to A-opt Fisher
+  # info (per-viewpoint sqrt-trace of Sigma_pp). MAX_SIGMA_SCORE_PLAN is the
+  # threshold in metres. Leave COV unset for the count baseline.
+  local cov_arg=""
+  if [ "${COV:-false}" = "true" ]; then
+    cov_arg="cov:=true max_sigma_score_plan:=${MAX_SIGMA_SCORE_PLAN:-0.25} max_cov_sigma_score_plan:=${MAX_COV_SIGMA_SCORE_PLAN:-0.40} pixel_noise_sigma:=${PIXEL_NOISE_SIGMA:-1.0}"
+  fi
   roslaunch "$HERE/run_ov_closed.launch" map:="$MAP" seed:="$seed" \
-            aware:="$aware" rviz:=false bag:="$bag" > "$log" 2>&1 &
+            aware:="$aware" rviz:=false bag:="$bag" $cov_arg > "$log" 2>&1 &
   local lpid=$!
 
   # Wait for the filter to come up, then assert the topic graph once.

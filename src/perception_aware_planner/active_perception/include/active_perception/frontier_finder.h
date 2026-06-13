@@ -69,6 +69,16 @@ public:
   void setFinalGoal(const Vector3d& final_goal);
 
 private:
+  // Localizability gate. When use_cov_score is false this is the stock
+  // count threshold (feature_num > min_feature_num_plan). When use_cov_score
+  // is true, this swaps to the A-opt covariance score from FeatureMap and
+  // requires score < max_sigma_score_plan (metres). feature_num is passed
+  // separately so the count fallback still works in case the cov score is
+  // somehow unavailable for the camera (no features visible).
+  bool viewpointMeetsLocalizability(
+      const Eigen::Vector3d& body_pos, double body_yaw,
+      const std::vector<int>& feature_ids, int feature_num);
+
   // Params
   // Cluster Parameters
   int cluster_min_;

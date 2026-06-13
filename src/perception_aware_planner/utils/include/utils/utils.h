@@ -232,6 +232,16 @@ struct GlobalParam {
   int min_covisible_feature_num_plan_;
   double max_tol_time_;
 
+  // Covariance-based localizability (A-opt). When use_cov_score_ is true, a
+  // viewpoint is admitted iff the predicted sqrt-trace of position covariance
+  // (the A-opt scalar of Fisher information at the candidate pose, isotropic
+  // pixel noise pixel_noise_sigma_) is below max_sigma_score_plan_ metres.
+  // Default false keeps the count-based behaviour bit-identical.
+  bool use_cov_score_;
+  double pixel_noise_sigma_;
+  double max_sigma_score_plan_;
+  double max_cov_sigma_score_plan_;  // pair viewpoint covisibility check
+
   // Feasibility constraints
   double max_vel_;
   double max_acc_;
@@ -250,6 +260,12 @@ public:
     nh.param("global/min_feature_num_plan", param_g_.min_feature_num_plan_, -1);
     nh.param("global/min_covisible_feature_num_plan", param_g_.min_covisible_feature_num_plan_, -1);
     nh.param("global/max_tol_time", param_g_.max_tol_time_, -1.0);
+
+    // Covariance-based localizability (off by default; opt in per launch)
+    nh.param("global/use_cov_score", param_g_.use_cov_score_, false);
+    nh.param("global/pixel_noise_sigma", param_g_.pixel_noise_sigma_, 1.0);
+    nh.param("global/max_sigma_score_plan", param_g_.max_sigma_score_plan_, 1e6);
+    nh.param("global/max_cov_sigma_score_plan", param_g_.max_cov_sigma_score_plan_, 1e6);
 
     nh.param("global/max_vel", param_g_.max_vel_, -1.0);
     nh.param("global/max_acc", param_g_.max_acc_, -1.0);

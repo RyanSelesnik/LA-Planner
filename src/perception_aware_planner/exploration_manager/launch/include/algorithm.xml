@@ -35,6 +35,13 @@
   <arg name="min_feature_num_plan" />
   <arg name="min_covisible_feature_num_plan" />
 
+  <!-- Covariance-based localizability gate (off by default; count-based path
+       runs bit-identical to LA stock when use_cov_score is false). -->
+  <arg name="use_cov_score"          default="false" />
+  <arg name="pixel_noise_sigma"      default="1.0" />
+  <arg name="max_sigma_score_plan"   default="1e6" />
+  <arg name="max_cov_sigma_score_plan" default="1e6" />
+
   <arg name="flight_type" />
 
   <arg name="point_num" />
@@ -67,6 +74,11 @@
     <param name="global/min_covisible_feature_num_act" value="$(arg min_covisible_feature_num_act)" type="int" />
     <param name="global/min_feature_num_plan" value="$(arg min_feature_num_plan)" type="int" />
     <param name="global/min_covisible_feature_num_plan" value="$(arg min_covisible_feature_num_plan)" type="int" />
+
+    <param name="global/use_cov_score"            value="$(arg use_cov_score)"          type="bool" />
+    <param name="global/pixel_noise_sigma"        value="$(arg pixel_noise_sigma)"      type="double" />
+    <param name="global/max_sigma_score_plan"     value="$(arg max_sigma_score_plan)"   type="double" />
+    <param name="global/max_cov_sigma_score_plan" value="$(arg max_cov_sigma_score_plan)" type="double" />
 
     <param name="global/max_vel" value="$(arg max_vel)" type="double" />
     <param name="global/max_acc" value="$(arg max_acc)" type="double" />
