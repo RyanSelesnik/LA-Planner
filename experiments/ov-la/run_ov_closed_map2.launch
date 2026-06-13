@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<!--
+  CLOSED-LOOP OpenVINS + LA-Planner map2.
+
+  Unlike run_ov_live_map2.launch (estimator runs alongside, display-only),
+  here the planner FLIES on the VIO estimate:
+
+    * planner nodes (FSM, traj_server, feature_map) consume
+      /ov_msckf/odom_world (relay of /ov_msckf/odomimu with the body-frame
+      linear velocity rotated into the world frame)
+    * the simulated depth sensor (pcl_render_node) renders at the TRUE pose
+      (/visual_slam/odom) — a real camera sits at the true pose
+    * the OV bridge projects the featmap at the TRUE pose too (real camera),
+      so there is no circular estimate->measurement path
+    * so3_control keeps /state_ukf/odom (Option A: planner-only closure)
+
+  Mission start waits naturally: FSM blocks until first odom, and the relay
+  only publishes once OV has initialized from the first GT odom message.
+-->
+<launch>
+  <arg name="seed"        default="0" />
+  <arg name="max_cameras" default="1" />
+  <arg name="cam_rate_hz" default="10.0" />
+  <arg name="config"      default="rpng_sim" />
+  <arg name="config_path" default="$(find ov_msckf)/../config/$(arg config)/estimator_config.yaml" />
+  <arg name="divergence_thresh" default="1.0" />
+  <arg name="record" default="true" />
+  <arg name="bag"    default="/tmp/ov_closed_map2.bag" />
+
+  <!-- LA-Planner mission: planner on VIO estimate, depth sensor at TRUE pose -->
+  <include file="$(find exploration_manager)/launch/run_map2.launch">
+    <arg name="rviz"              value="true" />
+    <arg name="auto_trigger"      value="true" />
+    <arg name="odom_topic"        value="/ov_msckf/odom_world" />
+    <arg name="sensor_odom_topic" value="/visual_slam/odom" />
+  </include>
+
+  <!-- Live OV bridge: IMU + featmap reprojection at the TRUE pose -->
+  <node name="ov_msckf" pkg="ov_msckf" type="run_subscribe_simulation" output="screen" required="false" clear_params="true">
+    <param name="config_path"    type="str"    value="$(arg config_path)" />
+    <param name="verbosity"      type="str"    value="INFO" />
+    <param name="num_opencv_threads" type="int" value="0" />
+    <param name="use_stereo"     type="bool"   value="false" />
+    <param name="max_cameras"    type="int"    value="$(arg max_cameras)" />
+    <param name="sim_seed_state_init" type="int" value="$(arg seed)" />
+    <param name="sim_seed_measurements" type="int" value="$(arg seed)" />
+    <param name="sim_seed_preturb" type="int" value="$(arg seed)" />
+    <param name="sim_traj_path"  type="str"    value="$(find ov_data)/sim/la_map2_traj.txt" />
+    <!-- LIVE-MODE topic params: project features at the TRUE pose -->
+    <param name="imu_topic"      type="str"    value="/quadrotor_simulator_so3/imu" />
+    <param name="odom_topic"     type="str"    value="/visual_slam/odom" />
+    <param name="cam_rate_hz"    type="double" value="$(arg cam_rate_hz)" />
+    <!-- MSCKF diverges in zero-parallax hover (mission start/end): features
+         can't be triangulated, filter dead-reckons on IMU. ZUPT pins the
+         state while the quad is stationary. -->
+    <param name="try_zupt"       type="bool"   value="true" />
+    <!-- Align the OV virtual camera with LA-Planner's localizability camera
+         (utils/config/cam.yaml "feature" block: 640x480, f=387.23, pinhole,
+         body-origin mount, features counted out to visual_max=8m), so the
+         planner's feature-count metric and the estimator's measurements come
+         from the SAME camera. YamlParser lets ROS params override the
+         kalibr yaml (cam0_<node>) and estimator config. -->
+    <rosparam param="cam0_resolution">[640, 480]</rosparam>
+    <rosparam param="cam0_intrinsics">[387.229248046875, 387.229248046875, 321.04638671875, 243.44969177246094]</rosparam>
+    <rosparam param="cam0_distortion_coeffs">[0.0, 0.0, 0.0, 0.0]</rosparam>
+    <rosparam param="cam0_T_imu_cam">[0.0, 0.0, 1.0, 0.0,
+                                     -1.0, 0.0, 0.0, 0.0,
+                                      0.0,-1.0, 0.0, 0.0,
+                                      0.0, 0.0, 0.0, 1.0]</rosparam>
+    <param name="sim_max_feature_gen_dist" type="double" value="8.0" />
+    <!-- Hover settling pushes estimated velocity past the default 0.1 m/s
+         gate before ZUPT latches; 0.3 latches reliably and stays below
+         mission flight speeds. -->
+    <param name="zupt_max_velocity" type="double" value="0.3" />
+  </node>
+
+  <!-- Their failure detector ROS_BREAKs if consecutive odom messages are
+       more than 1/min_check_freq apart (algorithm.xml sets 40 Hz -> 25 ms).
+       The OV bridge is single-threaded: each 10 Hz MSCKF update blocks IMU
+       callbacks for tens of ms, so estimate odom has gaps a 200 Hz sim feed
+       never has. Relax the watchdog for VIO-rate odometry. -->
+  <param name="/exploration_node/failure_detect/min_check_freq" value="5.0" type="double" />
+  <!-- Dump per-frame visible/covisible feature counts at the estimated
+       pose (/tmp/ov_fd_realtime_vis.txt) for analysis of LOCALIZATION fails -->
+  <param name="/exploration_node/failure_detect/output_path" value="/tmp/ov_fd_" type="str" />
+
+  <!-- OV publishes in frame "global"; identical to LA-Planner's "world"
+       since the filter initializes from the first GT odom in world frame -->
+  <node pkg="tf" type="static_transform_publisher" name="tf_world_global"
+        args="0 0 0 0 0 0 world global 100" />
+
+  <!-- Body->world twist relay + divergence guard -->
+  <node name="ov_odom_relay" pkg="exploration_manager" type="ov_odom_relay.py" output="screen" required="true">
+    <param name="divergence_thresh" type="double" value="$(arg divergence_thresh)" />
+  </node>
+
+  <!-- Record est + GT for offline analysis (plot_closed.py) -->
+  <node if="$(arg record)" name="ov_bag" pkg="rosbag" type="record"
+        args="-O $(arg bag) /ov_msckf/odom_world /visual_slam/odom /ov_la/err_norm /ov_la/sigma3" />
+
+</launch>

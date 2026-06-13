@@ -17,7 +17,8 @@ CATKIN_FLAGS := \
   -DCMAKE_CXX_FLAGS=-Wno-missing-template-arg-list-after-template-kw \
   -j1
 
-.PHONY: build clean rebuild run shell ov-map2 record-map2 ov-live-map2
+.PHONY: build clean rebuild run shell ov-map2 record-map2 ov-live-map2 \
+        record-map1 record-map3 record-map ov-map3 ov-closed-map2 ov-plot
 
 build:
 	$(PIXI) bash -c 'export CPATH=$$CONDA_PREFIX/include; \
@@ -38,16 +39,28 @@ run:
 shell:
 	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && exec $$SHELL'
 
-# Fly LA-Planner map2 headless for 30s, recording /state_ukf/odom into
-# /tmp/la_map2.bag, then convert to OV's traj txt format.
-record-map2:
-	$(PIXI) bash $(WS)/experiments/ov-la/record_map2.sh
+# Generic: fly LA-Planner <MAP> headless for <DUR>s, capture
+# /state_ukf/odom + the scene's feature.ply, drop both into
+# open_vins/ov_data/sim/ so simulation.launch finds them.
+#
+#   make record-map MAP=map3 DUR=60
+MAP ?= map2
+DUR ?= 30
+record-map:
+	$(PIXI) bash $(WS)/experiments/ov-la/record_map.sh $(MAP) $(DUR)
 	$(PIXI) python3 $(WS)/experiments/ov-la/bag2ov.py \
-	        /tmp/la_map2.bag /state_ukf/odom \
-	        $(WS)/open_vins/ov_data/sim/la_map2_traj.txt
+	        /tmp/la_$(MAP).bag /state_ukf/odom \
+	        $(WS)/open_vins/ov_data/sim/la_$(MAP)_traj.txt
 	$(PIXI) python3 $(WS)/experiments/ov-la/ply2featmap.py \
-	        $(WS)/src/uav_simulator/map_publisher/data/map2/feature.ply \
-	        $(WS)/open_vins/ov_data/sim/map2_featmap.txt
+	        $(WS)/src/uav_simulator/map_publisher/data/$(MAP)/feature.ply \
+	        $(WS)/open_vins/ov_data/sim/$(MAP)_featmap.txt
+
+record-map1:
+	$(MAKE) record-map MAP=map1
+record-map2:
+	$(MAKE) record-map MAP=map2
+record-map3:
+	$(MAKE) record-map MAP=map3
 
 # Run OV simulator against the recorded map2 trajectory + featmap,
 # with rviz showing GT path / estimate path / featmap / tracked features.
@@ -61,3 +74,17 @@ ov-map2:
 ov-live-map2:
 	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
 	                  roslaunch $(WS)/experiments/ov-la/run_ov_live_map2.launch'
+
+# CLOSED LOOP: planner flies on the OpenVINS estimate (/ov_msckf/odom_world),
+# depth sensor + featmap projection at the TRUE pose (/visual_slam/odom),
+# so3_control stays on /state_ukf/odom (Option A closure).
+ov-closed-map2:
+	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
+	                  roslaunch $(WS)/experiments/ov-la/run_ov_closed_map2.launch'
+
+# Offline plots from the bag recorded by ov-closed-map2 (record:=true default):
+# GT vs estimated trajectory, per-state +/-3-sigma bands, NEES.
+ov-plot:
+	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
+	                  python $(WS)/experiments/ov-la/plot_closed.py' && \
+	open /tmp/ov_closed_plot.png
