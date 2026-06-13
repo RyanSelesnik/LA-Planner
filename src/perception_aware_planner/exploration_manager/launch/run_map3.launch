@@ -6,6 +6,10 @@
   <arg name="control_odom_topic" default="/state_ukf/odom" />
   <arg name="min_feature_num_plan" default="11" />
   <arg name="min_covisible_feature_num_plan" default="9" />
+  <arg name="use_cov_score"          default="false" />
+  <arg name="pixel_noise_sigma"      default="1.0" />
+  <arg name="max_sigma_score_plan"   default="1e6" />
+  <arg name="max_cov_sigma_score_plan" default="1e6" />
 
   <group if="$(arg rviz)">
     <include file="$(find exploration_manager)/launch/include/rviz.launch" />
@@ -39,6 +43,10 @@
     <arg name="import_box_max_z" value="7.0" />
     <arg name="min_feature_num_plan" value="$(arg min_feature_num_plan)" />
     <arg name="min_covisible_feature_num_plan" value="$(arg min_covisible_feature_num_plan)" />
+    <arg name="use_cov_score"            value="$(arg use_cov_score)" />
+    <arg name="pixel_noise_sigma"        value="$(arg pixel_noise_sigma)" />
+    <arg name="max_sigma_score_plan"     value="$(arg max_sigma_score_plan)" />
+    <arg name="max_cov_sigma_score_plan" value="$(arg max_cov_sigma_score_plan)" />
   </include>
 
 </launch>

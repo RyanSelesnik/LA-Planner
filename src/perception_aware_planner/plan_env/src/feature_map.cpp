@@ -226,7 +226,16 @@ void FeatureMap::genLocalizableCorridor(
     vector<Vector3d> features;
 
     int feature_num = getFeatureUsingOdom(p, ori, features);
-    ROS_ASSERT(feature_num > Utils::getGlobalParam().min_feature_num_plan_);
+    // With cov-score localizability the planner may admit a pose whose
+    // visible-feature count is below the stock count threshold (the Fisher
+    // info still passes). Demote the assert to a warn in cov mode so the
+    // corridor pipeline keeps running rather than ABORTing the planner.
+    if (Utils::getGlobalParam().use_cov_score_) {
+      if (feature_num <= 0)
+        ROS_WARN("[corridor] no visible features at sampled pose; corridor will be degenerate");
+    } else {
+      ROS_ASSERT(feature_num > Utils::getGlobalParam().min_feature_num_plan_);
+    }
 
     Vector2d ret = genLocalizableCorridor(features, p, acc_vec[i], yaw(0, i));
     lb(i) = ret(1);
@@ -423,6 +432,149 @@ void FeatureMap::clusterFeatures(const Vector3d& pos_now, const float& cluster_t
     // Store the cluster center and point cloud in the result vector
     clustered_results.push_back({ cluster_center, cluster_cloud });
   }
+}
+
+// --------------------------------------------------------------------------
+// A-opt covariance-based localizability score
+// --------------------------------------------------------------------------
+//
+// For each visible feature f at body pose (p, psi):
+//   - Get f's world position from the feature map
+//   - Transform to camera frame via feature_cam_->fromOdom2Cam
+//   - Skip if depth Z_c is outside (visual_min, visual_max)
+//   - Pinhole projection u = fx X/Z + cx, v = fy Y/Z + cy
+//   - 2x3 Jacobian wrt camera-frame feature position:
+//       J_cam = [[fx/Z, 0, -fx X/Z^2],
+//                [0, fy/Z, -fy Y/Z^2]]
+//   - Since the feature is fixed in world and the camera moves by dp_world,
+//     dF_cam = -R_wc^T dp_world, so the Jacobian wrt CAMERA WORLD POSITION is
+//       H_f = -J_cam * R_wc^T   in R^{2x3}
+//   - Per-feature Fisher info contribution: H_f^T H_f / sigma_pix^2
+// Accumulate over visible features, add a small ridge alpha*I3 for
+// numerical stability, invert, return sqrt(trace) in metres (lower = better).
+
+namespace {
+constexpr double kRidge = 1e-3;  // metres^{-2}; saturates score near sqrt(3 / kRidge) ~= 55 m
+
+inline Eigen::Matrix<double, 2, 3> projectionJacobianCamFrame(
+    double X, double Y, double Z, double fx, double fy) {
+  Eigen::Matrix<double, 2, 3> J;
+  const double inv_z = 1.0 / Z;
+  const double inv_z2 = inv_z * inv_z;
+  J(0, 0) = fx * inv_z;
+  J(0, 1) = 0.0;
+  J(0, 2) = -fx * X * inv_z2;
+  J(1, 0) = 0.0;
+  J(1, 1) = fy * inv_z;
+  J(1, 2) = -fy * Y * inv_z2;
+  return J;
+}
+}  // namespace
+
+double FeatureMap::computeFisherInfoScoreCount(
+    const Vector3d& body_pos, double body_yaw, const std::vector<int>& feature_ids,
+    int& degenerate_directions) {
+
+  degenerate_directions = 0;
+
+  if (feature_ids.empty()) return std::numeric_limits<double>::infinity();
+
+  // Body pose -> camera pose in world frame.
+  Vector3d cam_pos_w;
+  Eigen::Quaterniond cam_R_wc;
+  const Eigen::Quaterniond body_q(Eigen::AngleAxisd(body_yaw, Vector3d::UnitZ()));
+  feature_cam_->fromOdom2Cam(body_pos, body_q, cam_pos_w, cam_R_wc);
+  const Eigen::Matrix3d R_wc = cam_R_wc.toRotationMatrix();
+  const Eigen::Matrix3d R_cw = R_wc.transpose();
+
+  const double fx = feature_cam_->fx;
+  const double fy = feature_cam_->fy;
+  const double zmin = feature_cam_->visual_min;
+  const double zmax = feature_cam_->visual_max;
+
+  Eigen::Matrix3d I3 = Eigen::Matrix3d::Zero();
+  int n_contributing = 0;
+  for (int id : feature_ids) {
+    const Vector3d f_w = getFeatureByID(id);
+    const Vector3d f_c = R_cw * (f_w - cam_pos_w);
+    if (f_c.z() < zmin || f_c.z() > zmax) continue;
+    const Eigen::Matrix<double, 2, 3> J_cam =
+        projectionJacobianCamFrame(f_c.x(), f_c.y(), f_c.z(), fx, fy);
+    const Eigen::Matrix<double, 2, 3> H_f = -J_cam * R_cw;
+    I3 += H_f.transpose() * H_f;
+    ++n_contributing;
+  }
+  if (n_contributing == 0) return std::numeric_limits<double>::infinity();
+
+  // Scale by inverse pixel-noise variance to land in metric units.
+  const double sigma_pix = Utils::getGlobalParam().pixel_noise_sigma_;
+  const double inv_var = 1.0 / (sigma_pix * sigma_pix);
+  Eigen::Matrix3d info = inv_var * I3;
+  info += kRidge * Eigen::Matrix3d::Identity();
+
+  // Count eigenvalues that are essentially saturated by the ridge -- those
+  // are the directions the geometry does NOT constrain.
+  Eigen::SelfAdjointEigenSolver<Eigen::Matrix3d> es(info);
+  const Eigen::Vector3d evals = es.eigenvalues();
+  for (int i = 0; i < 3; ++i) {
+    if (evals(i) < 1.5 * kRidge) ++degenerate_directions;
+  }
+
+  const Eigen::Matrix3d Sigma = info.inverse();
+  const double trace = Sigma.trace();
+  return std::sqrt(std::max(0.0, trace));
+}
+
+double FeatureMap::computeFisherInfoScore(
+    const Vector3d& body_pos, double body_yaw, const std::vector<int>& feature_ids) {
+  int dummy = 0;
+  return computeFisherInfoScoreCount(body_pos, body_yaw, feature_ids, dummy);
+}
+
+double FeatureMap::computePairFisherInfoScore(
+    const Vector3d& body_pos_a, double body_yaw_a,
+    const Vector3d& body_pos_b, double body_yaw_b,
+    const std::vector<int>& feature_ids_a,
+    const std::vector<int>& feature_ids_b) {
+  // Treat the pair as two independent observations of the world; the joint
+  // information matrix wrt the position of pose A (the reference) plus the
+  // separate observation at B sum, because the features are shared and the
+  // total Fisher info from independent Gaussians adds. Concretely we just
+  // run the single-pose computation for each viewpoint, add the resulting
+  // info matrices, then invert. This is the cheapest principled covisibility
+  // generalisation of the count-based pairwise check.
+  if (feature_ids_a.empty() && feature_ids_b.empty()) return std::numeric_limits<double>::infinity();
+
+  auto buildInfo = [&](const Vector3d& body_pos, double body_yaw,
+                       const std::vector<int>& ids) -> Eigen::Matrix3d {
+    Vector3d cam_pos_w;
+    Eigen::Quaterniond cam_R_wc;
+    feature_cam_->fromOdom2Cam(body_pos, Eigen::Quaterniond(Eigen::AngleAxisd(body_yaw, Vector3d::UnitZ())),
+                               cam_pos_w, cam_R_wc);
+    const Eigen::Matrix3d R_cw = cam_R_wc.toRotationMatrix().transpose();
+    const double fx = feature_cam_->fx;
+    const double fy = feature_cam_->fy;
+    const double zmin = feature_cam_->visual_min;
+    const double zmax = feature_cam_->visual_max;
+    Eigen::Matrix3d info = Eigen::Matrix3d::Zero();
+    for (int id : ids) {
+      const Vector3d f_w = getFeatureByID(id);
+      const Vector3d f_c = R_cw * (f_w - cam_pos_w);
+      if (f_c.z() < zmin || f_c.z() > zmax) continue;
+      const Eigen::Matrix<double, 2, 3> J_cam =
+          projectionJacobianCamFrame(f_c.x(), f_c.y(), f_c.z(), fx, fy);
+      const Eigen::Matrix<double, 2, 3> H_f = -J_cam * R_cw;
+      info += H_f.transpose() * H_f;
+    }
+    return info;
+  };
+
+  Eigen::Matrix3d total = buildInfo(body_pos_a, body_yaw_a, feature_ids_a) +
+                          buildInfo(body_pos_b, body_yaw_b, feature_ids_b);
+  const double sigma_pix = Utils::getGlobalParam().pixel_noise_sigma_;
+  const double inv_var = 1.0 / (sigma_pix * sigma_pix);
+  total = inv_var * total + kRidge * Eigen::Matrix3d::Identity();
+  return std::sqrt(std::max(0.0, total.inverse().trace()));
 }
 
 }  // namespace perception_aware_planner

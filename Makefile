@@ -19,6 +19,8 @@ CATKIN_FLAGS := \
 
 .PHONY: build clean rebuild run shell ov-map2 record-map2 ov-live-map2 \
         record-map1 record-map3 record-map ov-map3 ov-closed-map2 ov-plot \
+        ov-closed-stress ov-closed-stress-cov \
+        ov-closed-map1-cov ov-closed-map2-cov ov-closed-map3-cov \
         ov-trials
 
 build:
@@ -90,6 +92,42 @@ ov-closed-map2:
 	$(MAKE) ov-closed MAP=map2
 ov-closed-map3:
 	$(MAKE) ov-closed MAP=map3
+
+# Stress map (cluster trap @ (3,-3,1.5)): 500 features piled in 0.5m cube +
+# 200 sparse in start->goal corridor. Designed to differentiate cov-A from
+# count: count-aware diverges (passes gate, bad geometry), cov-A safely
+# refuses degenerate viewpoints. Regenerate map with:
+#   python experiments/ov-la/make_stress_map.py stress_cluster
+ov-closed-map1-cov:
+	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
+	                  roslaunch $(WS)/experiments/ov-la/run_ov_closed.launch \
+	                    map:=map1 rviz:=true aware:=true \
+	                    cov:=true max_sigma_score_plan:=0.25 max_cov_sigma_score_plan:=0.40'
+
+ov-closed-map2-cov:
+	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
+	                  roslaunch $(WS)/experiments/ov-la/run_ov_closed.launch \
+	                    map:=map2 rviz:=true aware:=true \
+	                    cov:=true max_sigma_score_plan:=0.25 max_cov_sigma_score_plan:=0.40'
+
+ov-closed-map3-cov:
+	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
+	                  roslaunch $(WS)/experiments/ov-la/run_ov_closed.launch \
+	                    map:=map3 rviz:=true aware:=true \
+	                    cov:=true max_sigma_score_plan:=0.25 max_cov_sigma_score_plan:=0.40'
+
+ov-closed-stress:
+	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
+	                  roslaunch $(WS)/experiments/ov-la/run_ov_closed.launch \
+	                    map:=stress_cluster rviz:=true aware:=true'
+
+ov-closed-stress-cov:
+	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
+	                  roslaunch $(WS)/experiments/ov-la/run_ov_closed.launch \
+	                    map:=stress_cluster rviz:=true aware:=true \
+	                    cov:=true \
+	                    max_sigma_score_plan:=1.0 \
+	                    max_cov_sigma_score_plan:=2.0'
 
 # A/B trial harness: N seeds x {aware=true, aware=false} headless runs on MAP,
 # outcome + RMSE per trial appended to /tmp/ov_trials/results.csv.
