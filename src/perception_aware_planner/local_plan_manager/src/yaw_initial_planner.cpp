@@ -392,9 +392,27 @@ bool YawInitialPlanner::search(
     if (i != 0) {
       int add_edge_num = 0;
 
+      const auto& gp_cov = Utils::getGlobalParam();
       for (const auto& v1 : last_layer) {
         for (const auto& v2 : layer) {
-          if (checkFeasibility(v1, v2) && getCoVisibleNum(v1, v2) > param_.min_covisible_feature_num_) {
+          if (!checkFeasibility(v1, v2)) continue;
+
+          // cov-B edge gate. v1 and v2 have features_id_ already populated by
+          // setVisbleFeatures upstream. With use_cov_score, require that the
+          // joint Fisher info from the union of their visible features admits
+          // a posterior sqrt-trace under max_cov_sigma_score_plan (metres).
+          // Otherwise fall back to the stock count threshold.
+          bool covisible_ok;
+          if (gp_cov.use_cov_score_) {
+            const double pair_score = feature_map_->computePairFisherInfoScore(
+                pos_[v1->layer_], v1->yaw_, pos_[v2->layer_], v2->yaw_,
+                v1->features_id_, v2->features_id_);
+            covisible_ok = pair_score < gp_cov.max_cov_sigma_score_plan_;
+          } else {
+            covisible_ok = getCoVisibleNum(v1, v2) > param_.min_covisible_feature_num_;
+          }
+
+          if (covisible_ok) {
             v1->edges_.push_back(v2);
             add_edge_num++;
             v2->candiate_parent_num_++;
