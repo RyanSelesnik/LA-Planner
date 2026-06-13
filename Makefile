@@ -78,13 +78,21 @@ ov-live-map2:
 # CLOSED LOOP: planner flies on the OpenVINS estimate (/ov_msckf/odom_world),
 # depth sensor + featmap projection at the TRUE pose (/visual_slam/odom),
 # so3_control stays on /state_ukf/odom (Option A closure).
-ov-closed-map2:
+#   make ov-closed MAP=map1   (needs `make record-map1` once for traj+featmap)
+ov-closed:
 	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
-	                  roslaunch $(WS)/experiments/ov-la/run_ov_closed_map2.launch'
+	                  roslaunch $(WS)/experiments/ov-la/run_ov_closed.launch map:=$(MAP)'
 
-# Offline plots from the bag recorded by ov-closed-map2 (record:=true default):
+ov-closed-map1:
+	$(MAKE) ov-closed MAP=map1
+ov-closed-map2:
+	$(MAKE) ov-closed MAP=map2
+ov-closed-map3:
+	$(MAKE) ov-closed MAP=map3
+
+# Offline plots from the bag recorded by ov-closed (record:=true default):
 # GT vs estimated trajectory, per-state +/-3-sigma bands, NEES.
 ov-plot:
 	$(PIXI) bash -c 'source $(WS)/devel/setup.bash && \
-	                  python $(WS)/experiments/ov-la/plot_closed.py' && \
+	                  python $(WS)/experiments/ov-la/plot_closed.py /tmp/ov_closed_$(MAP).bag' && \
 	open /tmp/ov_closed_plot.png
