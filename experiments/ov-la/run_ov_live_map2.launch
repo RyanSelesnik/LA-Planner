@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<!--
+  LIVE OpenVINS + LA-Planner map2.
+
+  Brings up:
+    * LA-Planner map2 mission (with its own rviz so you see the planner)
+    * ov_msckf/run_subscribe_simulation, which:
+        - subscribes to LA-Planner's IMU stream
+        - subscribes to /state_ukf/odom
+        - re-projects the loaded featmap into the virtual camera at every
+          odom callback (throttled to ~cam_rate_hz) and feeds the
+          synthetic uv measurements to the MSCKF
+        - publishes /ov_msckf/* in real time
+  Add /ov_msckf/pathimu (red est) and /ov_msckf/pathgt (green) to the
+  LA-Planner rviz once it starts.
+-->
+<launch>
+  <arg name="seed"        default="0" />
+  <arg name="max_cameras" default="1" />
+  <arg name="cam_rate_hz" default="10.0" />
+  <arg name="config"      default="rpng_sim" />
+  <arg name="config_path" default="$(find ov_msckf)/../config/$(arg config)/estimator_config.yaml" />
+
+  <!-- LA-Planner mission (rviz on for planner viz) -->
+  <include file="$(find exploration_manager)/launch/run_map2.launch">
+    <arg name="rviz"         value="true" />
+    <arg name="auto_trigger" value="true" />
+  </include>
+
+  <!-- Live OV. NOTE: sim_traj_path is still required because Simulator's
+       ctor builds a BsplineSE3 + IMU noise model from it. In live mode
+       we never call get_next_imu/get_next_cam — IMU + camera come from
+       the ROS subscribers below — but the loaded params (intrinsics,
+       extrinsics, biases) are reused. Re-uses the previously recorded
+       trajectory from `make record-map2`. -->
+  <node name="ov_msckf" pkg="ov_msckf" type="run_subscribe_simulation" output="screen" required="false" clear_params="true">
+    <param name="config_path"    type="str"    value="$(arg config_path)" />
+    <param name="verbosity"      type="str"    value="INFO" />
+    <param name="num_opencv_threads" type="int" value="0" />
+    <param name="use_stereo"     type="bool"   value="false" />
+    <param name="max_cameras"    type="int"    value="$(arg max_cameras)" />
+    <param name="sim_seed_state_init" type="int" value="$(arg seed)" />
+    <param name="sim_seed_measurements" type="int" value="$(arg seed)" />
+    <param name="sim_seed_preturb" type="int" value="$(arg seed)" />
+    <param name="sim_traj_path"  type="str"    value="$(find ov_data)/sim/la_map2_traj.txt" />
+    <!-- LIVE-MODE topic params -->
+    <param name="imu_topic"      type="str"    value="/quadrotor_simulator_so3/imu" />
+    <param name="odom_topic"     type="str"    value="/state_ukf/odom" />
+    <param name="cam_rate_hz"    type="double" value="$(arg cam_rate_hz)" />
+  </node>
+</launch>
