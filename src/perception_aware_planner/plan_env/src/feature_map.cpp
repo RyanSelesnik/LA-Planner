@@ -183,7 +183,7 @@ Vector2d FeatureMap::genLocalizableCorridor(
     Quaterniond qc;
     feature_cam_->fromOdom2Cam(pos, q, pc, qc);
 
-    std::for_each(std::execution::par, targets.begin(), targets.end(), [&](auto& target) {
+    std::for_each(targets.begin(), targets.end(), [&](auto& target) {
       if (!feature_cam_->inFOV(pc, target, qc)) {
         quit = true;
       }
@@ -204,7 +204,7 @@ Vector2d FeatureMap::genLocalizableCorridor(
     Quaterniond qc;
     feature_cam_->fromOdom2Cam(pos, q, pc, qc);
 
-    std::for_each(std::execution::par, targets.begin(), targets.end(), [&](auto& target) {
+    std::for_each(targets.begin(), targets.end(), [&](auto& target) {
       if (!feature_cam_->inFOV(pc, target, qc)) {
         quit = true;
       }
@@ -391,7 +391,7 @@ void FeatureMap::clusterFeatures(const Vector3d& pos_now, const float& cluster_t
   }
 
   // Step2: Setup KdTree for the filtered point cloud
-  boost::shared_ptr<pcl::search::KdTree<pcl::PointXYZ>> tree(new pcl::search::KdTree<pcl::PointXYZ>);
+  pcl::search::KdTree<pcl::PointXYZ>::Ptr tree(new pcl::search::KdTree<pcl::PointXYZ>);
   if (filtered_cloud->points.empty()) return;
   tree->setInputCloud(filtered_cloud);
 

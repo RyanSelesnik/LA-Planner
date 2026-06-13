@@ -57,6 +57,10 @@ find_package(catkin REQUIRED COMPONENTS
 find_package(Armadillo REQUIRED)
 include_directories(${ARMADILLO_INCLUDE_DIRS})
 
+generate_dynamic_reconfigure_options(
+  cfg/disturbance_ui.cfg
+)
+
 catkin_package()
 
 ## Specify additional locations of header files

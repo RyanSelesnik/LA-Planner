@@ -41,4 +41,8 @@ add_library(local_plan_manager
 target_link_libraries(local_plan_manager ${catkin_LIBRARIES})
 
 add_executable(traj_server src/traj_server.cpp)
-target_link_libraries(traj_server ${catkin_LIBRARIES} -ldw)
+if(APPLE)
+  target_link_libraries(traj_server ${catkin_LIBRARIES})
+else()
+  target_link_libraries(traj_server ${catkin_LIBRARIES} -ldw)
+endif()

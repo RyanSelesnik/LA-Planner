@@ -1,4 +1,6 @@
+#if !defined(__APPLE__)
 #include "local_plan_manager/backward.hpp"
+#endif
 
 #include "quadrotor_msgs/PositionCommand.h"
 
@@ -16,9 +18,11 @@
 #include <std_msgs/Float64.h>
 #include <visualization_msgs/Marker.h>
 
+#if !defined(__APPLE__)
 namespace backward {
 backward::SignalHandling sh;
 }
+#endif
 
 using namespace std;
 using namespace Eigen;
