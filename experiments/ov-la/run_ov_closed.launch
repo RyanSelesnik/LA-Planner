@@ -34,6 +34,14 @@
   <arg name="record" default="true" />
   <arg name="bag"    default="/tmp/ov_closed_$(arg map).bag" />
 
+  <!-- Covariance-based localizability switch. cov:=true uses A-opt Fisher
+       info over visible features at the candidate viewpoint; threshold
+       max_sigma_score_plan in metres (sqrt of trace of position Sigma_pp). -->
+  <arg name="cov"                      default="false" />
+  <arg name="pixel_noise_sigma"        default="1.0" />
+  <arg name="max_sigma_score_plan"     default="0.25" />
+  <arg name="max_cov_sigma_score_plan" default="0.40" />
+
   <!-- LA-Planner mission: planner on VIO estimate, depth sensor at TRUE pose -->
   <include file="$(find exploration_manager)/launch/run_$(arg map).launch">
     <arg name="rviz"              value="$(arg rviz)" />
@@ -55,6 +63,14 @@
     <arg name="control_odom_topic" value="/ov_la/control_odom" />
     <arg name="min_feature_num_plan"           value="1" unless="$(arg aware)" />
     <arg name="min_covisible_feature_num_plan" value="1" unless="$(arg aware)" />
+
+    <!-- Plumb cov-score toggle + thresholds through to algorithm.xml. When
+         cov:=true the planner uses A-opt Fisher score in place of the count
+         threshold (also at every covisibility check). -->
+    <arg name="use_cov_score"            value="$(arg cov)" />
+    <arg name="pixel_noise_sigma"        value="$(arg pixel_noise_sigma)" />
+    <arg name="max_sigma_score_plan"     value="$(arg max_sigma_score_plan)" />
+    <arg name="max_cov_sigma_score_plan" value="$(arg max_cov_sigma_score_plan)" />
   </include>
 
   <!-- Live OV bridge: IMU + featmap reprojection at the TRUE pose -->

@@ -732,7 +732,9 @@ void FrontierFinder::sampleCylindricalViewpoints(
         // Determine whether the viewpoint meets the requirements
         for (size_t sample_id = 0; sample_id < sample_yaw.size(); ++sample_id) {
           int feature_num = features_ids_per_yaw[sample_id].size();
-          if (feature_num <= Utils::getGlobalParam().min_feature_num_plan_) continue;
+          if (!viewpointMeetsLocalizability(sample_pos, sample_yaw[sample_id],
+                                            features_ids_per_yaw[sample_id], feature_num))
+            continue;
 
           Viewpoint vp;
           vp.pos_ = sample_pos;
@@ -822,7 +824,8 @@ void FrontierFinder::sampleJunctionVPs(const CandidateParams& params,
 
             feature_map_->getFeatureIDUsingPosYaw(vp.pos_, vp.yaw_, vp.visual_features_ids_, raycaster_.get());
             int feature_num = vp.visual_features_ids_.size();
-            if (feature_num > Utils::getGlobalParam().min_feature_num_plan_) sampled_viewpoints.push_back(vp);
+            if (viewpointMeetsLocalizability(vp.pos_, vp.yaw_, vp.visual_features_ids_, feature_num))
+              sampled_viewpoints.push_back(vp);
           }
         }
       }
@@ -1023,7 +1026,9 @@ void FrontierFinder::computeViewpointinGoal() {
   // Determine whether the viewpoint meets the requirements
   for (size_t sample_id = 0; sample_id < sample_yaw.size(); ++sample_id) {
     int feature_num = features_ids_per_yaw[sample_id].size();
-    if (feature_num <= Utils::getGlobalParam().min_feature_num_plan_) continue;
+    if (!viewpointMeetsLocalizability(pos_final, sample_yaw[sample_id],
+                                      features_ids_per_yaw[sample_id], feature_num))
+      continue;
 
     Viewpoint vp;
     vp.pos_ = pos_final;
@@ -1345,6 +1350,22 @@ void FrontierFinder::isViewpointPathFeasible(const Viewpoint& vp) {
             << "Position (" << vp.pos_.transpose() << "), Yaw: " << vp.yaw_ << " Visible num: " << v_ori.size()
             << " Covisible num: " << count_ori << endl;
   std::cout << "..............................................." << std::endl;
+}
+
+bool FrontierFinder::viewpointMeetsLocalizability(
+    const Eigen::Vector3d& body_pos, double body_yaw,
+    const std::vector<int>& feature_ids, int feature_num) {
+  const auto& gp = Utils::getGlobalParam();
+  if (!gp.use_cov_score_) {
+    // Stock LA-Planner behaviour preserved bit-identical.
+    return feature_num > gp.min_feature_num_plan_;
+  }
+  // A-opt covariance gate: lower score is better. Treat zero features as
+  // always-fail so the planner never emits a viewpoint with no visual
+  // anchor at all.
+  if (feature_num <= 0) return false;
+  const double score = feature_map_->computeFisherInfoScore(body_pos, body_yaw, feature_ids);
+  return score < gp.max_sigma_score_plan_;
 }
 
 }  // namespace perception_aware_planner

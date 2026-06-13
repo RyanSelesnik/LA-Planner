@@ -124,6 +124,29 @@ public:
   void getYawRangeUsingPos(
       const Vector3d& pos, const vector<double>& sample_yaw, vector<vector<int>>& features_ids_per_yaw, RayCaster* raycaster);
   void getFeatureIDUsingPosYaw(const Vector3d& pos, double yaw, vector<int>& feature_id, RayCaster* raycaster);
+
+  // A-opt covariance-based localizability score. Returns sqrt of the trace of
+  // the predicted 3x3 position-covariance Sigma_pp = (sum_f H_f^T H_f /
+  // sigma_pix^2)^{-1}, in metres. Lower = better. Uses isotropic pixel noise
+  // pixel_noise_sigma. Features are projected from world to feature_cam_; the
+  // Jacobian is per-feature in camera frame, propagated to world position via
+  // the camera rotation. For rank-deficient information matrices (e.g. all
+  // features along a line) a small ridge alpha*I is added so the inverse stays
+  // bounded; the score saturates near sqrt(3/alpha).
+  double computeFisherInfoScoreCount(
+      const Eigen::Vector3d& body_pos, double body_yaw, const std::vector<int>& feature_ids,
+      int& degenerate_directions);
+  double computeFisherInfoScore(
+      const Eigen::Vector3d& body_pos, double body_yaw, const std::vector<int>& feature_ids);
+  // Pairwise variant: score the union of two viewpoints' visible features, so
+  // an edge of the viewpoint graph requires that the two poses TOGETHER drive
+  // the posterior trace below max_cov_sigma_score_plan. Approximates the
+  // covisibility check using the joint Fisher info of both observations.
+  double computePairFisherInfoScore(
+      const Eigen::Vector3d& body_pos_a, double body_yaw_a,
+      const Eigen::Vector3d& body_pos_b, double body_yaw_b,
+      const std::vector<int>& feature_ids_a,
+      const std::vector<int>& feature_ids_b);
   void clusterFeatures(const Vector3d& pos_now, const float& cluster_tolerance, const int& min_cluster_size,
       const int& max_cluster_size, std::vector<std::pair<Vector3d, pcl::PointCloud<pcl::PointXYZ>::Ptr>>& clustered_results);
 
