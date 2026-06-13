@@ -355,6 +355,93 @@ Visualization Manager:
           Value: true
       Enabled: true
       Name: Feature
+    - Class: rviz/Group
+      Displays:
+        - Alpha: 1
+          Buffer Length: 1
+          Class: rviz/Path
+          Color: 255; 0; 0
+          Enabled: true
+          Head Diameter: 0.3
+          Head Length: 0.2
+          Length: 0.3
+          Line Style: Lines
+          Line Width: 0.03
+          Name: OV EstimatedPath
+          Offset:
+            X: 0
+            Y: 0
+            Z: 0
+          Pose Color: 255; 85; 255
+          Pose Style: None
+          Queue Size: 10
+          Radius: 0.03
+          Shaft Diameter: 0.1
+          Shaft Length: 0.1
+          Topic: /ov_msckf/pathimu
+          Unreliable: false
+          Value: true
+        - Alpha: 1
+          Buffer Length: 1
+          Class: rviz/Path
+          Color: 0; 255; 0
+          Enabled: true
+          Head Diameter: 0.3
+          Head Length: 0.2
+          Length: 0.3
+          Line Style: Lines
+          Line Width: 0.03
+          Name: OV GroundTruthPath
+          Offset:
+            X: 0
+            Y: 0
+            Z: 0
+          Pose Color: 255; 85; 255
+          Pose Style: None
+          Queue Size: 10
+          Radius: 0.03
+          Shaft Diameter: 0.1
+          Shaft Length: 0.1
+          Topic: /ov_msckf/pathgt
+          Unreliable: false
+          Value: true
+        - Angle Tolerance: 0.1
+          Class: rviz/Odometry
+          Covariance:
+            Orientation:
+              Alpha: 0.5
+              Color: 255; 255; 127
+              Color Style: Unique
+              Frame: Local
+              Offset: 1
+              Scale: 1
+              Value: false
+            Position:
+              Alpha: 0.3
+              Color: 204; 51; 204
+              Scale: 1
+              Value: true
+            Value: true
+          Enabled: true
+          Keep: 0
+          Name: OV Odom+Cov
+          Position Tolerance: 0.25
+          Queue Size: 10
+          Shape:
+            Alpha: 1
+            Axes Length: 0.25
+            Axes Radius: 0.02
+            Color: 255; 25; 0
+            Head Length: 0.2
+            Head Radius: 0.05
+            Shaft Length: 0.3
+            Shaft Radius: 0.02
+            Value: Axes
+          Topic: /ov_msckf/odom_world
+          Unreliable: false
+          Value: true
+      Enabled: true
+      Name: OpenVINS
   Enabled: true
   Global Options:
     Background Color: 20; 20; 20

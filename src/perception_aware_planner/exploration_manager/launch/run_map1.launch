@@ -1,6 +1,8 @@
 <launch>
   <arg name="rviz" default="true" />
   <arg name="auto_trigger" default="true" />
+  <arg name="odom_topic" default="/state_ukf/odom" />
+  <arg name="sensor_odom_topic" default="$(arg odom_topic)" />
 
   <group if="$(arg rviz)">
     <include file="$(find exploration_manager)/launch/include/rviz.launch" />
@@ -12,6 +14,8 @@
 
   <include file="$(find exploration_manager)/launch/include/exploration.launch">
     <arg name="auto_trigger" value="$(arg auto_trigger)" />
+    <arg name="odom_topic" value="$(arg odom_topic)" />
+    <arg name="sensor_odom_topic" value="$(arg sensor_odom_topic)" />
     <arg name="feature_filename" value="map1/feature.ply" />
     <arg name="ft_filename" value="map1.yaml" />
     <arg name="init_x" value="-13.0" />

@@ -20,6 +20,7 @@ void PAExplorationFSM::init(ros::NodeHandle& nh) {
   /*  Fsm param  */
   nh.param("fsm/flight_type", target_type_, -1);
   nh.param("fsm/auto_trigger", fp_->auto_trigger_, false);
+  nh.param("fsm/auto_trigger_delay", fp_->auto_trigger_delay_, 0.0);
   nh.param("fsm/thresh_replan1", fp_->replan_thresh1_, -1.0);
   nh.param("fsm/thresh_replan2", fp_->replan_thresh2_, -1.0);
   nh.param("fsm/thresh_replan3", fp_->replan_thresh3_, -1.0);
@@ -135,6 +136,10 @@ void PAExplorationFSM::FSMCallback(const ros::TimerEvent& e) {
 
       else if (fp_->auto_trigger_) {
         ROS_WARN_THROTTLE(1.0, "Wait For Target...");
+        // Give the mapping pipeline time to integrate depth before the first
+        // plan; planning into a still-unknown grid fails the kino search.
+        static double wait_start = ros::Time::now().toSec();
+        if (ros::Time::now().toSec() - wait_start < fp_->auto_trigger_delay_) break;
         static int count = 0;
         if (odom_vel_.norm() < 1e-2)
           count++;
