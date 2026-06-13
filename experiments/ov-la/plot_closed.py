@@ -58,6 +58,19 @@ def main():
     if len(t_e) == 0 or len(t_g) == 0:
         sys.exit(f"no messages: est={len(t_e)} gt={len(t_g)} in {bag_path}")
 
+    # Crop to the mission window (same rule as trial_metrics.py): GT motion
+    # |v| > 0.05 m/s from first to last movement, +/- 1 s pad. Post-goal hover
+    # divergence otherwise dominates the RMSE.
+    moving = np.linalg.norm(v_g, axis=1) > 0.05
+    if moving.any():
+        t_a = t_g[moving][0] - 1.0
+        t_b = t_g[moving][-1] + 1.0
+        keep = (t_e >= t_a) & (t_e <= t_b)
+        if keep.sum() > 10:
+            t_e, p_e, v_e, Pp, Pv = t_e[keep], p_e[keep], v_e[keep], Pp[keep], Pv[keep]
+            keep_g = (t_g >= t_a) & (t_g <= t_b)
+            t_g, p_g, v_g = t_g[keep_g], p_g[keep_g], v_g[keep_g]
+
     # Interp GT onto estimate timestamps
     p_gi = np.column_stack([np.interp(t_e, t_g, p_g[:, i]) for i in range(3)])
     v_gi = np.column_stack([np.interp(t_e, t_g, v_g[:, i]) for i in range(3)])
