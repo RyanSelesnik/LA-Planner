@@ -1,12 +1,16 @@
 #include "exploration_manager/perception_aware_exploration_fsm.h"
 
+#if !defined(__APPLE__)
 #include "local_plan_manager/backward.hpp"
+#endif
 
 #include <ros/ros.h>
 
+#if !defined(__APPLE__)
 namespace backward {
 backward::SignalHandling sh;
 }
+#endif
 
 using namespace perception_aware_planner;
 

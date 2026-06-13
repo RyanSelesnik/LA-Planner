@@ -9,7 +9,9 @@
 #include <std_msgs/Bool.h>
 
 #include <Eigen/Eigen>
+#if !defined(__APPLE__)
 #include <backward.hpp>
+#endif
 #include <fstream>
 #include <iostream>
 #include <opencv2/core/eigen.hpp>
@@ -17,9 +19,11 @@
 #include <vector>
 
 #include "opencv2/highgui/highgui.hpp"
+#if !defined(__APPLE__)
 namespace backward {
 backward::SignalHandling sh;
 }
+#endif
 
 //#include <cloud_banchmark/cloud_banchmarkConfig.h>
 using namespace cv;
