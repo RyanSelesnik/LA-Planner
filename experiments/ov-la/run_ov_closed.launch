@@ -40,6 +40,19 @@
     <arg name="auto_trigger"      value="true" />
     <arg name="odom_topic"        value="/ov_msckf/odom_world" />
     <arg name="sensor_odom_topic" value="/visual_slam/odom" />
+    <!-- Option B: full closure. Controller also flies on the VIO estimate, so
+         drift in the estimate physically shows up as position error (rather
+         than being silently compensated by a GT-anchored controller). The
+         estimator's measurements still come from the TRUE pose (sensor_odom
+         and OV featmap projection both = /visual_slam/odom), so there is
+         no circular est->measurement loop.
+
+         The controller subscribes to /ov_la/control_odom, which is published
+         by ov_odom_relay. The relay sources it from GT during the pre-init
+         window (so the quad can hover while OV needs the quad stationary to
+         initialize) and switches to OV after the bridge has been publishing
+         for ~20 messages. Avoids the chicken-and-egg startup deadlock. -->
+    <arg name="control_odom_topic" value="/ov_la/control_odom" />
     <arg name="min_feature_num_plan"           value="1" unless="$(arg aware)" />
     <arg name="min_covisible_feature_num_plan" value="1" unless="$(arg aware)" />
   </include>
@@ -60,6 +73,16 @@
          (~1400 vs 16.9 gate) and the FSM trigger gate (est |v| < 0.01) never
          opens. Noise corruption (pixel + IMU) stays on; calib starts true. -->
     <param name="sim_do_perturbation" type="bool" value="false" />
+    <!-- Calibration starts TRUE (perturbation off), so estimating it online
+         only adds ~20 weakly-observable nuisance states. The rpng_sim config
+         enables all of them, and they drift mid-flight (intrinsics seen
+         walking 387.2 -> 390.0) until the filter diverges; run-to-run
+         outcome became a scheduling coin flip. Lock everything. -->
+    <param name="calib_cam_extrinsics"     type="bool" value="false" />
+    <param name="calib_cam_intrinsics"     type="bool" value="false" />
+    <param name="calib_cam_timeoffset"     type="bool" value="false" />
+    <param name="calib_imu_intrinsics"     type="bool" value="false" />
+    <param name="calib_imu_g_sensitivity"  type="bool" value="false" />
     <param name="sim_traj_path"  type="str"    value="$(find ov_data)/sim/la_$(arg map)_traj.txt" />
     <param name="sim_feature_map_path" type="str" value="$(find ov_data)/sim/$(arg map)_featmap.txt" />
     <!-- LIVE-MODE topic params: project features at the TRUE pose -->
@@ -112,14 +135,24 @@
        callbacks for tens of ms, so estimate odom has gaps a 200 Hz sim feed
        never has. Relax the watchdog for VIO-rate odometry. -->
   <param name="/exploration_node/failure_detect/min_check_freq" value="5.0" type="double" />
-  <!-- No trigger delay: the filter only survives ~0.8 s of zero-parallax
-       hover (no triangulation, ZUPT chi2 blows up after the first clones),
+  <!-- Pre-mission settle: 5 s of stationary hover with the controller already
+       flying on /ov_la/control_odom lets (1) the OV bridge initialize from GT
+       and accumulate clean ZUPT updates so biases settle, (2) the relay's
+       GT->OV control-odom handover complete cleanly (typically 0.1 s), and
+       (3) the mission start kick on a converged filter rather than a still-
+       drifting one. With Option A (controller on GT) this delay was 0 because
+       the filter could not survive any zero-parallax hover; with Option B the
+       controller is itself ZUPT-pinned via the OV estimate, so a longer
+       settle is both possible and useful. -->
+  <!-- (Historical) auto_trigger_delay was 0 for Option A. Original note:
+       the filter only survives ~0.8 s of zero-parallax hover (no triangulation,
+       ZUPT chi2 blows up after the first clones),
        so the mission must start while the estimate is still pinned. The
        trigger gate itself costs 11 FSM ticks (0.55 s) of est |v| < 0.01.
        Mapping head start is no longer needed here: the stationary-init gate
        delays filter init ~5 s past launch, and pcl_render integrates depth
        at the TRUE pose from launch onward. -->
-  <param name="/exploration_node/fsm/auto_trigger_delay" value="0.0" type="double" />
+  <param name="/exploration_node/fsm/auto_trigger_delay" value="5.0" type="double" />
 
   <!-- Dump per-frame visible/covisible feature counts at the estimated
        pose (/tmp/ov_fd_realtime_vis.txt) for analysis of LOCALIZATION fails -->
@@ -137,6 +170,7 @@
 
   <!-- Record est + GT for offline analysis (plot_closed.py) -->
   <node if="$(arg record)" name="ov_bag" pkg="rosbag" type="record"
-        args="-O $(arg bag) /ov_msckf/odom_world /visual_slam/odom /ov_la/err_norm /ov_la/sigma3" />
+        args="-O $(arg bag) /ov_msckf/odom_world /visual_slam/odom /ov_la/err_norm /ov_la/sigma3
+              /ov_la/control_odom /state_ukf/odom /position_cmd /so3_cmd" />
 
 </launch>
