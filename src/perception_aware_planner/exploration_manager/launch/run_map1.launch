@@ -3,6 +3,7 @@
   <arg name="auto_trigger" default="true" />
   <arg name="odom_topic" default="/state_ukf/odom" />
   <arg name="sensor_odom_topic" default="$(arg odom_topic)" />
+  <arg name="control_odom_topic" default="/state_ukf/odom" />
   <arg name="min_feature_num_plan" default="15" />
   <arg name="min_covisible_feature_num_plan" default="11" />
 
@@ -18,6 +19,7 @@
     <arg name="auto_trigger" value="$(arg auto_trigger)" />
     <arg name="odom_topic" value="$(arg odom_topic)" />
     <arg name="sensor_odom_topic" value="$(arg sensor_odom_topic)" />
+    <arg name="control_odom_topic" value="$(arg control_odom_topic)" />
     <arg name="feature_filename" value="map1/feature.ply" />
     <arg name="ft_filename" value="map1.yaml" />
     <arg name="init_x" value="-13.0" />

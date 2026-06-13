@@ -230,6 +230,12 @@ int main(int argc, char** argv) {
   */
 
   ros::Time next_odom_pub_time = ros::Time::now();
+  // Stamp messages with accumulated sim time, not wall-clock. The IMU/odom
+  // rate is still wall-clock-gated below (so the sim feels the same), but
+  // the timestamp itself is now deterministic for a given seed: same number
+  // of physics steps -> same stamp, independent of OS scheduling. Downstream
+  // dt computations (MSCKF, failure detector) no longer race the scheduler.
+  double sim_time_accum = 0.0;
   while (n.ok()) {
     ros::spinOnce();
 
@@ -243,13 +249,15 @@ int main(int argc, char** argv) {
     quad.setExternalForce(disturbance.f);
     quad.setExternalMoment(disturbance.m);
     quad.step(dt);
+    sim_time_accum += dt;
 
     ros::Time tnow = ros::Time::now();
+    ros::Time tsim(sim_time_accum);
 
     if (tnow >= next_odom_pub_time) {
       next_odom_pub_time += odom_pub_duration;
-      odom_msg.header.stamp = tnow;
-      imu.header.stamp = tnow;
+      odom_msg.header.stamp = tsim;
+      imu.header.stamp = tsim;
       state = quad.getState();
       stateToOdomMsg(state, odom_msg);
       quadToImuMsg(quad, imu);
