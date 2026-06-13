@@ -226,15 +226,7 @@ void FeatureMap::genLocalizableCorridor(
     vector<Vector3d> features;
 
     int feature_num = getFeatureUsingOdom(p, ori, features);
-    // With cov-score localizability the planner may legitimately admit a pose
-    // whose visible-feature count is below the stock count threshold (the
-    // Fisher info from those features is still good enough). Demote the assert
-    // to a warn in cov mode so the corridor pipeline keeps running.
-    if (Utils::getGlobalParam().use_cov_score_) {
-      if (feature_num <= 0) ROS_WARN("[corridor] no visible features at sampled pose; corridor will be degenerate");
-    } else {
-      ROS_ASSERT(feature_num > Utils::getGlobalParam().min_feature_num_plan_);
-    }
+    ROS_ASSERT(feature_num > Utils::getGlobalParam().min_feature_num_plan_);
 
     Vector2d ret = genLocalizableCorridor(features, p, acc_vec[i], yaw(0, i));
     lb(i) = ret(1);
