@@ -3,6 +3,8 @@
   <arg name="auto_trigger" default="true" />
   <arg name="odom_topic" default="/state_ukf/odom" />
   <arg name="sensor_odom_topic" default="$(arg odom_topic)" />
+  <arg name="min_feature_num_plan" default="15" />
+  <arg name="min_covisible_feature_num_plan" default="11" />
 
   <group if="$(arg rviz)">
     <include file="$(find exploration_manager)/launch/include/rviz.launch" />
@@ -33,8 +35,8 @@
     <arg name="import_box_max_x" value="15.0" />
     <arg name="import_box_max_y" value="15.0" />
     <arg name="import_box_max_z" value="4.0" />
-    <arg name="min_feature_num_plan" value="15" />
-    <arg name="min_covisible_feature_num_plan" value="11" />
+    <arg name="min_feature_num_plan" value="$(arg min_feature_num_plan)" />
+    <arg name="min_covisible_feature_num_plan" value="$(arg min_covisible_feature_num_plan)" />
   </include>
 
 </launch>
